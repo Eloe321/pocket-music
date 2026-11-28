@@ -9,3 +9,4 @@
 - Repeat = all, shuffle on => queue-end hypothesis falsified.
 - App never requests audio focus (README: plays alongside others). Possible factor for OEM "is it playing" heuristics.
 - 2026-11-28 22:50: started on-device logger: logcat main,system,events,crash -> /data/local/tmp/pm.log (8x8MB ring). Pull: adb pull /data/local/tmp/ ; stop: adb shell "pkill -f 'logcat -v threadtime'" (quotes must reach the phone).
+- 2026-11-28 23:00: with the user's OK, exempted from battery optimization: `adb shell dumpsys deviceidle whitelist +local.eloe.pocket_music` (standby bucket now 5 = EXEMPTED). Undo: `whitelist -local.eloe.pocket_music`. ColorOS 'Allow background activity' is a separate toggle the user sets in Settings.
