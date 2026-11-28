@@ -144,6 +144,7 @@ class _LibraryScreenState extends State<LibraryScreen>
                       child: _libraryBody(context, parent),
                     )
                   : SearchArea(
+                      key: ValueKey('search-$destination'),
                       fieldKey: const Key('library-search'),
                       hintText: destination == 1
                           ? 'Search your favorites'

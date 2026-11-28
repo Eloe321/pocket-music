@@ -63,6 +63,9 @@ class _MiniPlayerState extends State<MiniPlayer>
   }
 
   Future<void> _changeTrack({required bool next}) async {
+    // One change at a time: a second swipe or a TalkBack double-activation
+    // must not skip twice.
+    if (_changing) return;
     _changing = true;
     unawaited(HapticFeedback.selectionClick());
     final still = MediaQuery.disableAnimationsOf(context);
@@ -70,23 +73,33 @@ class _MiniPlayerState extends State<MiniPlayer>
     final change = next
         ? controller.next()
         : controller.previous(restart: false);
-    if (!still) {
-      await _slide.animateTo(
-        direction * _width,
-        duration: const Duration(milliseconds: 160),
-        curve: Curves.easeOutCubic,
-      );
+    try {
+      if (!still) {
+        await _slide
+            .animateTo(
+              direction * _width,
+              duration: const Duration(milliseconds: 160),
+              curve: Curves.easeOutCubic,
+            )
+            .orCancel;
+      }
+      await change;
+      if (!mounted) return;
+      // The new track enters from the side the old one left.
+      _slide.value = still ? 0 : -direction * _width * .35;
+      await _slide
+          .animateTo(
+            0,
+            duration: const Duration(milliseconds: 240),
+            curve: Curves.easeOutCubic,
+          )
+          .orCancel;
+    } on TickerCanceled {
+      // Disposed mid-slide; nothing left to animate.
+    } finally {
+      _changing = false;
+      if (mounted && !_slide.isAnimating) _slide.value = 0;
     }
-    await change;
-    if (!mounted) return;
-    // The new track enters from the side the old one left.
-    _slide.value = still ? 0 : -direction * _width * .35;
-    await _slide.animateTo(
-      0,
-      duration: const Duration(milliseconds: 240),
-      curve: Curves.easeOutCubic,
-    );
-    _changing = false;
   }
 
   @override
@@ -105,7 +118,11 @@ class _MiniPlayerState extends State<MiniPlayer>
         child: GestureDetector(
           onHorizontalDragUpdate: _onDragUpdate,
           onHorizontalDragEnd: _onDragEnd,
-          onHorizontalDragCancel: _springBack,
+          // A tap during the track change cancels the drag recognizer;
+          // springing back then would cancel the change animation.
+          onHorizontalDragCancel: () {
+            if (!_changing) _springBack();
+          },
           child: Material(
             color: panel,
             borderRadius: BorderRadius.circular(18),
@@ -583,9 +600,24 @@ class _QueueSheetState extends State<_QueueSheet> {
     if (oldIndex < first || oldIndex >= first + upcoming) return;
     final target = newIndex.clamp(first, first + upcoming - 1);
     if (target == oldIndex) return;
+    // onReorderItem reports the final index, after removal.
+    final order = List.of(entries);
+    order.insert(target, order.removeAt(oldIndex));
     setState(() {
-      final order = List.of(entries);
-      _normalOrder = order..insert(target, order.removeAt(oldIndex));
+      // In order mode the controller moves songs between queue slots, so each
+      // row takes the slot index of its new position; shuffle reorders the
+      // play order and every song keeps its own slot.
+      _normalOrder = c.shuffleEnabled
+          ? order
+          : [
+              for (var i = 0; i < order.length; i++)
+                QueueEntry(
+                  order[i].song,
+                  entries[i].sourceIndex,
+                  isCurrent: entries[i].isCurrent,
+                  isPlayed: entries[i].isPlayed,
+                ),
+            ];
     });
     _settle(
       c.reorderDisplayedQueue(oldIndex + normalOffset, target + normalOffset),
@@ -775,10 +807,13 @@ class _QueueSheetState extends State<_QueueSheet> {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                         ),
-                        onTap: () => c.playQueue(
-                          List.of(c.queue),
-                          startIndex: entry.sourceIndex,
-                        ),
+                        // Until a drop is saved, c.queue still has the old order.
+                        onTap: _normalOrder != null
+                            ? null
+                            : () => c.playQueue(
+                                List.of(c.queue),
+                                startIndex: entry.sourceIndex,
+                              ),
                         trailing: Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [

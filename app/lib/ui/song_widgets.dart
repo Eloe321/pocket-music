@@ -325,6 +325,7 @@ Future<void> choosePlaylist(
   };
   final before = inPlaylists();
   final selected = {...before};
+  final creating = <Future<void>>[];
   final messenger = ScaffoldMessenger.maybeOf(context);
   await showModalBottomSheet<void>(
     context: context,
@@ -402,8 +403,15 @@ Future<void> choosePlaylist(
                         onTap: () async {
                           final name = await playlistName(sheetContext);
                           if (name == null) return;
-                          final id = await controller.createPlaylist(name);
-                          if (id != null) setSheetState(() => selected.add(id));
+                          final create = controller.createPlaylist(name);
+                          // Saved even if the sheet closes before it lands.
+                          creating.add(
+                            create.then((id) {
+                              if (id == null) return;
+                              selected.add(id);
+                              if (sheetContext.mounted) setSheetState(() {});
+                            }),
+                          );
                         },
                       ),
                     ],
@@ -424,6 +432,7 @@ Future<void> choosePlaylist(
       ),
     ),
   );
+  await Future.wait(creating);
   // Playlists deleted while the sheet was open drop out here.
   selected.retainWhere((id) => controller.playlists.any((p) => p.id == id));
   final added = selected.difference(before).length;

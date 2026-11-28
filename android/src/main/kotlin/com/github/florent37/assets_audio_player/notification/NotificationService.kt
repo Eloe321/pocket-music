@@ -158,8 +158,12 @@ class NotificationService : Service() {
      * (the "trampoline" restriction), so this must be an activity intent.
      */
     private fun createContentIntent(playerId: String, audioMetas: AudioMetas): PendingIntent? {
-        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return null
-        launch.setAction(NotificationAction.ACTION_SELECT)
+        val activity = packageManager.getLaunchIntentForPackage(packageName)?.component ?: return null
+        // Same shape as the launcher's intent (MAIN + LAUNCHER + component, no
+        // package), so Android brings the existing task forward. A mismatch
+        // could start a second MainActivity on top of a picker or Settings,
+        // and two activities would fight over the shared Flutter engine.
+        val launch = Intent.makeMainActivity(activity)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
                 .putExtra(EXTRA_PLAYER_ID, playerId)
                 .putExtra(TRACK_ID, audioMetas.trackID)

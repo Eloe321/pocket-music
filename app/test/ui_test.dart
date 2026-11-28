@@ -273,6 +273,54 @@ void main() {
     expect(controller.currentSong?.id, 'a');
     expect(tester.getTopLeft(track).dx, lessThan(40));
   });
+  testWidgets('a tap during the swipe animation leaves swiping working', (
+    tester,
+  ) async {
+    await controller.initialize();
+    await tester.pumpWidget(PocketMusicApp(controller: controller));
+    await tester.tap(find.byKey(const Key('song-a')));
+    await tester.pumpAndSettle();
+    final track = find.byKey(const Key('mini-player-track'));
+    await tester.drag(track, const Offset(-200, 0));
+    await tester.pump(const Duration(milliseconds: 40));
+    await tester.tap(find.byTooltip(controller.isPlaying ? 'Pause' : 'Play'));
+    await tester.pumpAndSettle();
+    expect(controller.currentSong?.id, 'b');
+    await tester.drag(track, const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    expect(controller.currentSong?.id, 'c');
+  });
+  testWidgets('removing a just-dropped row removes that song', (tester) async {
+    final store = GatedStore();
+    controller = MusicController(
+      library: library..songs.add(fixtures.song('d')),
+      playback: fixtures.FakePlayback(),
+      store: store,
+    );
+    await controller.initialize();
+    await tester.pumpWidget(PocketMusicApp(controller: controller));
+    await tester.tap(find.byKey(const Key('song-a')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show queue'));
+    await tester.pumpAndSettle();
+    store.gate = Completer<void>();
+    unawaited(controller.saveState());
+    final drag = await tester.startGesture(
+      tester.getCenter(find.byIcon(Icons.drag_handle_rounded).last),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await drag.moveBy(const Offset(0, -20));
+    await tester.pump(const Duration(milliseconds: 500));
+    await drag.moveBy(const Offset(0, -220));
+    await tester.pump(const Duration(milliseconds: 400));
+    await drag.up();
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.tap(find.byTooltip('Remove Song d from queue'));
+    await tester.pump();
+    store.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(controller.queue.map((song) => song.id), ['a', 'b', 'c']);
+  });
   testWidgets('a dropped queue row stays put while the save is still running', (
     tester,
   ) async {

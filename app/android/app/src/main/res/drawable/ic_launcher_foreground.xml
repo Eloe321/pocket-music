@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Pocket Music mark, master: docs/brand/icon.svg. Scaled into the 66dp adaptive safe zone. -->
+<!-- Pocket Music mark, master: docs/brand/icon.svg. Scaled 0.70 so the stem tip stays inside the 66dp adaptive safe zone. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="256" android:viewportHeight="256">
-    <group android:pivotX="128" android:pivotY="128" android:scaleX="0.72" android:scaleY="0.72">
+    <group android:pivotX="128" android:pivotY="128" android:scaleX="0.70" android:scaleY="0.70">
         <group android:translateY="16">
             <!-- The note stops above the pocket's top edge, leaving a gap. -->
             <clip-path android:pathData="M0,0H256V92H0Z" />

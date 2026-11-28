@@ -108,6 +108,7 @@ void main() {
     await controller.toggleFavorite(library.songs[2]);
     await tester.pumpWidget(PocketMusicApp(controller: controller));
     await tester.tap(find.byKey(const Key('nav-favorites')));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byKey(const Key('library-search')), 'Song c');
     await tester.pumpAndSettle();
     await tester.tap(inResults(find.byKey(const Key('song-c'))));

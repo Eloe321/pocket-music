@@ -102,9 +102,9 @@
     "semantic_hash": "79d3333008c0ea0e15c42a6f1df5d81b"
   },
   "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt": {
-    "mtime": 1795872926.7524714,
-    "seen": 1795875262.2610738,
-    "ast_hash": "b5ee2c0b047fc00a378467e6f1a8ed5b",
+    "mtime": 1795876364.3908923,
+    "seen": 1795876590.194301,
+    "ast_hash": "f613aa7c5f2454e8adab64694c388b7f",
     "semantic_hash": ""
   },
   "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationSettings.kt": {
@@ -336,9 +336,9 @@
     "semantic_hash": ""
   },
   "app/lib/ui/library_screen.dart": {
-    "mtime": 1795875207.5901659,
-    "seen": 1795875262.261118,
-    "ast_hash": "4b24f5eb511491b8a74a152047fcad4a",
+    "mtime": 1795876380.4607627,
+    "seen": 1795876590.194339,
+    "ast_hash": "dee7c37ef4ea525975c8d8ffb2bd4e9b",
     "semantic_hash": ""
   },
   "app/lib/ui/music_theme.dart": {
@@ -348,9 +348,9 @@
     "semantic_hash": "fd50b12f8976ec24556eadbeb7b62d39"
   },
   "app/lib/ui/now_playing.dart": {
-    "mtime": 1795875207.591491,
-    "seen": 1795875262.26112,
-    "ast_hash": "bc326d5e9e674431ff9dd395855e3f7f",
+    "mtime": 1795876380.459899,
+    "seen": 1795876590.1943412,
+    "ast_hash": "e6562258b37563209ee0a4a1e5c3d8df",
     "semantic_hash": ""
   },
   "app/lib/ui/playlist_song_picker.dart": {
@@ -360,9 +360,9 @@
     "semantic_hash": ""
   },
   "app/lib/ui/song_widgets.dart": {
-    "mtime": 1795875207.5925539,
-    "seen": 1795875262.2611232,
-    "ast_hash": "6bbb5b0dbc255dca2b748ae1b846ae03",
+    "mtime": 1795876380.4602277,
+    "seen": 1795876590.194344,
+    "ast_hash": "1aeb425a507f405d1bd1ded91bea3aaa",
     "semantic_hash": ""
   },
   "app/test/core/adapters_test.dart": {
@@ -384,9 +384,9 @@
     "semantic_hash": ""
   },
   "app/test/library_navigation_test.dart": {
-    "mtime": 1795875217.9277549,
-    "seen": 1795875262.261127,
-    "ast_hash": "7d52e352156e248792d05221184acd25",
+    "mtime": 1795876404.2952247,
+    "seen": 1795876590.194348,
+    "ast_hash": "30195751680966ca0b06f79315177076",
     "semantic_hash": ""
   },
   "app/test/preview_test.dart": {
@@ -396,9 +396,9 @@
     "semantic_hash": "3a815cc5d0dc7ffb6f72660c713a3c3e"
   },
   "app/test/ui_test.dart": {
-    "mtime": 1795875207.5953672,
-    "seen": 1795875262.261128,
-    "ast_hash": "8b7188d07c05ad772601703bb9122e38",
+    "mtime": 1795876380.4610975,
+    "seen": 1795876590.19435,
+    "ast_hash": "e883a5e87ba9a62728885528f7493c75",
     "semantic_hash": ""
   },
   "darwin/Classes/ArtworkSource.swift": {

@@ -4,6 +4,58 @@
   "graph": {},
   "nodes": [
     {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader",
+      "label": "ImageDownloader",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "imagedownloader",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L21"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133",
+      "label": "CustomTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "customtarget",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L133"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74",
+      "label": "CustomTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "customtarget",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L74"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97",
+      "label": "CustomTarget",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "customtarget",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L97"
+    },
+    {
       "id": "app_android_app_src_main_kotlin_local_eloe_pocket_music_mainactivity_mainactivity",
       "label": "MainActivity",
       "_callable": true,
@@ -82,19 +134,6 @@
       "source_location": "L15"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "label": "Callback",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": "callback",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L294"
-    },
-    {
       "id": "app_ios_runner_appdelegate_appdelegate",
       "label": "AppDelegate",
       "_callable": true,
@@ -170,6 +209,19 @@
       "file_type": "code",
       "norm_label": "appdelegate",
       "source_file": "example/macos/Runner/AppDelegate.swift",
+      "source_location": "L4"
+    },
+    {
+      "id": "example_macos_runner_mainflutterwindow_mainflutterwindow",
+      "label": "MainFlutterWindow",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "mainflutterwindow",
+      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
       "source_location": "L4"
     },
     {
@@ -264,32 +316,6 @@
       "source_location": "L3"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action",
-      "label": "Action",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "action",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter",
-      "label": "MediaControlRouter",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "mediacontrolrouter",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L6"
-    },
-    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_playbackpositionticker_playbackpositionticker",
       "label": "PlaybackPositionTicker",
       "_callable": true,
@@ -342,56 +368,30 @@
       "source_location": "L6"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader",
-      "label": "ImageDownloader",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action",
+      "label": "Action",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "imagedownloader",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L21"
+      "norm_label": "action",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133",
-      "label": "CustomTarget",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter",
+      "label": "MediaControlRouter",
       "_callable": true,
       "_callable_class": true,
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "customtarget",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L133"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74",
-      "label": "CustomTarget",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": "customtarget",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L74"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97",
-      "label": "CustomTarget",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": "customtarget",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L97"
+      "norm_label": "mediacontrolrouter",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L6"
     },
     {
       "id": "users_geloes_pocket_music_ios_classes_music_assetaudioplayererror",
@@ -797,19 +797,6 @@
       "source_location": "L445"
     },
     {
-      "id": "example_macos_runner_mainflutterwindow_mainflutterwindow",
-      "label": "MainFlutterWindow",
-      "_callable": true,
-      "_callable_class": true,
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "mainflutterwindow",
-      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
-      "source_location": "L4"
-    },
-    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationupdateguard_notificationupdateguard",
       "label": "NotificationUpdateGuard",
       "_callable": true,
@@ -1044,6 +1031,19 @@
       "source_location": "L6"
     },
     {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "label": "Callback",
+      "_callable": true,
+      "_callable_class": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": "callback",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L298"
+    },
+    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_audiometas_audiometas",
       "label": "AudioMetas",
       "_callable": true,
@@ -1226,6 +1226,150 @@
       "source_location": "L7"
     },
     {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap",
+      "label": ".getBitmap()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".getbitmap()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L56"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onloadcleared",
+      "label": ".onLoadCleared()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadcleared()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L155"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onloadfailed",
+      "label": ".onLoadFailed()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadfailed()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L134"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onresourceready",
+      "label": ".onResourceReady()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onresourceready()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L151"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onloadcleared",
+      "label": ".onLoadCleared()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadcleared()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L83"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onloadfailed",
+      "label": ".onLoadFailed()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadfailed()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L75"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onresourceready",
+      "label": ".onResourceReady()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onresourceready()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L79"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onloadcleared",
+      "label": ".onLoadCleared()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadcleared()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L117"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onloadfailed",
+      "label": ".onLoadFailed()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onloadfailed()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L98"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onresourceready",
+      "label": ".onResourceReady()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".onresourceready()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L113"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_loadbitmap",
+      "label": ".loadBitmap()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".loadbitmap()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L23"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_loadholderbitmapfrommanifest",
+      "label": ".loadHolderBitmapFromManifest()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": ".loadholderbitmapfrommanifest()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L41"
+    },
+    {
       "id": "app_android_app_src_main_kotlin_local_eloe_pocket_music_mainactivity_mainactivity_configureflutterengine",
       "label": ".configureFlutterEngine()",
       "_callable": true,
@@ -1394,102 +1538,6 @@
       "source_location": "L22"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
-      "label": ".dispatch()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".dispatch()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L322"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onmediabuttonevent",
-      "label": ".onMediaButtonEvent()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onmediabuttonevent()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L315"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onpause",
-      "label": ".onPause()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onpause()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L299"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onplay",
-      "label": ".onPlay()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onplay()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L295"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onseekto",
-      "label": ".onSeekTo()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onseekto()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L332"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptonext",
-      "label": ".onSkipToNext()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onskiptonext()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L311"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptoprevious",
-      "label": ".onSkipToPrevious()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onskiptoprevious()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L307"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onstop",
-      "label": ".onStop()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 136,
-      "community_name": "Callback",
-      "file_type": "code",
-      "norm_label": ".onstop()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L303"
-    },
-    {
       "id": "app_ios_runner_appdelegate_appdelegate_application",
       "label": ".application()",
       "_callable": true,
@@ -1620,6 +1668,18 @@
       "norm_label": ".applicationshouldterminateafterlastwindowclosed()",
       "source_file": "example/macos/Runner/AppDelegate.swift",
       "source_location": "L6"
+    },
+    {
+      "id": "example_macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
+      "label": ".awakeFromNib()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": ".awakefromnib()",
+      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L5"
     },
     {
       "id": "ios_classes_swiftassetsaudioplayerplugin_swiftassetsaudioplayerplugin_handle",
@@ -1787,7 +1847,7 @@
       "file_type": "code",
       "norm_label": ".createnotificationchannel()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L450"
+      "source_location": "L454"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification",
@@ -1799,7 +1859,7 @@
       "file_type": "code",
       "norm_label": ".displaynotification()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L176"
+      "source_location": "L180"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getcustomiconordefault",
@@ -1811,7 +1871,7 @@
       "file_type": "code",
       "norm_label": ".getcustomiconordefault()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L234"
+      "source_location": "L238"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getnexticon",
@@ -1823,7 +1883,7 @@
       "file_type": "code",
       "norm_label": ".getnexticon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L222"
+      "source_location": "L226"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getpauseicon",
@@ -1835,7 +1895,7 @@
       "file_type": "code",
       "norm_label": ".getpauseicon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L218"
+      "source_location": "L222"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getplayicon",
@@ -1847,7 +1907,7 @@
       "file_type": "code",
       "norm_label": ".getplayicon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L214"
+      "source_location": "L218"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getprevicon",
@@ -1859,7 +1919,7 @@
       "file_type": "code",
       "norm_label": ".getprevicon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L226"
+      "source_location": "L230"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getresourceid",
@@ -1871,7 +1931,7 @@
       "file_type": "code",
       "norm_label": ".getresourceid()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L256"
+      "source_location": "L260"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getsmallicon",
@@ -1883,7 +1943,7 @@
       "file_type": "code",
       "norm_label": ".getsmallicon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L207"
+      "source_location": "L211"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_getstopicon",
@@ -1895,7 +1955,7 @@
       "file_type": "code",
       "norm_label": ".getstopicon()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L230"
+      "source_location": "L234"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_hidenotif",
@@ -1907,7 +1967,7 @@
       "file_type": "code",
       "norm_label": ".hidenotif()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L468"
+      "source_location": "L472"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_oncreate",
@@ -1919,7 +1979,7 @@
       "file_type": "code",
       "norm_label": ".oncreate()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L486"
+      "source_location": "L490"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_ondestroy",
@@ -1931,7 +1991,7 @@
       "file_type": "code",
       "norm_label": ".ondestroy()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L494"
+      "source_location": "L498"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_onstartcommand",
@@ -1980,30 +2040,6 @@
       "norm_label": ".from()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/headset/HeadsetStrategy.kt",
       "source_location": "L9"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter_actionforkeycode",
-      "label": ".actionForKeyCode()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": ".actionforkeycode()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L9"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter_dispatch",
-      "label": ".dispatch()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": ".dispatch()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L22"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_playbackpositionticker_playbackpositionticker_start",
@@ -2438,148 +2474,28 @@
       "source_location": "L47"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap",
-      "label": ".getBitmap()",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter_actionforkeycode",
+      "label": ".actionForKeyCode()",
       "_callable": true,
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": ".getbitmap()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L56"
+      "norm_label": ".actionforkeycode()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L9"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onloadcleared",
-      "label": ".onLoadCleared()",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter_dispatch",
+      "label": ".dispatch()",
       "_callable": true,
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": ".onloadcleared()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L155"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onloadfailed",
-      "label": ".onLoadFailed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onloadfailed()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L134"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l133_onresourceready",
-      "label": ".onResourceReady()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onresourceready()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L151"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onloadcleared",
-      "label": ".onLoadCleared()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onloadcleared()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L83"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onloadfailed",
-      "label": ".onLoadFailed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onloadfailed()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L75"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l74_onresourceready",
-      "label": ".onResourceReady()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onresourceready()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L79"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onloadcleared",
-      "label": ".onLoadCleared()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onloadcleared()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L117"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onloadfailed",
-      "label": ".onLoadFailed()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onloadfailed()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L98"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_getbitmap_object_customtarget_l97_onresourceready",
-      "label": ".onResourceReady()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".onresourceready()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L113"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_loadbitmap",
-      "label": ".loadBitmap()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".loadbitmap()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L23"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_imagedownloader_loadholderbitmapfrommanifest",
-      "label": ".loadHolderBitmapFromManifest()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": ".loadholderbitmapfrommanifest()",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
-      "source_location": "L41"
+      "norm_label": ".dispatch()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L22"
     },
     {
       "id": "macos_classes_music_fetchaudiometas",
@@ -4082,18 +3998,6 @@
       "source_location": "L42"
     },
     {
-      "id": "example_macos_runner_mainflutterwindow_mainflutterwindow_awakefromnib",
-      "label": ".awakeFromNib()",
-      "_callable": true,
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": ".awakefromnib()",
-      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
-      "source_location": "L5"
-    },
-    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationupdateguard_notificationupdateguard_invalidate",
       "label": ".invalidate()",
       "_callable": true,
@@ -4910,6 +4814,102 @@
       "source_location": "L40"
     },
     {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
+      "label": ".dispatch()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".dispatch()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L326"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onmediabuttonevent",
+      "label": ".onMediaButtonEvent()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onmediabuttonevent()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L319"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onpause",
+      "label": ".onPause()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onpause()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L303"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onplay",
+      "label": ".onPlay()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onplay()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L299"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onseekto",
+      "label": ".onSeekTo()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onseekto()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L336"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptonext",
+      "label": ".onSkipToNext()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onskiptonext()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L315"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptoprevious",
+      "label": ".onSkipToPrevious()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onskiptoprevious()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L311"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onstop",
+      "label": ".onStop()",
+      "_callable": true,
+      "_origin": "ast",
+      "community": 83,
+      "community_name": "Callback",
+      "file_type": "code",
+      "norm_label": ".onstop()",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L307"
+    },
+    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_audiometas_fetchaudiometas",
       "label": "fetchAudioMetas()",
       "_callable": true,
@@ -4979,7 +4979,7 @@
       "file_type": "code",
       "norm_label": ".createreturnintent()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L169"
+      "source_location": "L173"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_onbind",
@@ -4991,7 +4991,7 @@
       "file_type": "code",
       "norm_label": ".onbind()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L490"
+      "source_location": "L494"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_ontaskremoved",
@@ -5003,7 +5003,7 @@
       "file_type": "code",
       "norm_label": ".ontaskremoved()",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L478"
+      "source_location": "L482"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_putstringifnotnull",
@@ -8139,6 +8139,39 @@
       "source_location": ""
     },
     {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader",
+      "label": "ImageDownloader.kt",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "imagedownloader.kt",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "source_location": "L1"
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_kt_bitmap",
+      "label": "Bitmap",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "bitmap",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_kt_context",
+      "label": "Context",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "context",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
       "id": "app_android_app_src_main_kotlin_local_eloe_pocket_music_mainactivity",
       "label": "pocket_music/MainActivity.kt",
       "_origin": "ast",
@@ -8223,6 +8256,39 @@
       "community_name": "MainActivity",
       "file_type": "code",
       "norm_label": "uri",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "app_lib_core_ports_partialimportexception",
+      "label": "PartialImportException",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "partialimportexception",
+      "source_file": "app/lib/core/ports.dart",
+      "source_location": null
+    },
+    {
+      "id": "customtarget",
+      "label": "CustomTarget",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "customtarget",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "drawable",
+      "label": "Drawable",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "drawable",
       "source_file": "",
       "source_location": ""
     },
@@ -8348,6 +8414,17 @@
       "source_location": "L7"
     },
     {
+      "id": "exception",
+      "label": "Exception",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "exception",
+      "source_file": null,
+      "source_location": null
+    },
+    {
       "id": "file",
       "label": "File",
       "_origin": "ast",
@@ -8370,36 +8447,113 @@
       "source_location": ""
     },
     {
-      "id": "app_lib_core_json_state_store_jsonstatestore",
-      "label": "JsonStateStore",
+      "id": "transition",
+      "label": "Transition",
+      "_origin": "ast",
+      "community": 10,
+      "community_name": "MainActivity",
+      "file_type": "code",
+      "norm_label": "transition",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "app_lib_core_models_localplaylist",
+      "label": "LocalPlaylist",
       "_origin": "ast",
       "community": 100,
-      "community_name": "StateStore",
+      "community_name": "@immutable",
       "file_type": "code",
-      "norm_label": "jsonstatestore",
-      "source_file": "app/lib/core/json_state_store.dart",
+      "norm_label": "localplaylist",
+      "source_file": "app/lib/core/models.dart",
       "source_location": null
     },
     {
-      "id": "app_lib_core_ports_statestore",
-      "label": "StateStore",
+      "id": "app_lib_core_models_song",
+      "label": "Song",
       "_origin": "ast",
       "community": 100,
-      "community_name": "StateStore",
+      "community_name": "@immutable",
       "file_type": "code",
-      "norm_label": "statestore",
-      "source_file": "app/lib/core/ports.dart",
+      "norm_label": "song",
+      "source_file": "app/lib/core/models.dart",
       "source_location": null
     },
     {
-      "id": "app_test_core_music_controller_test_memorystore",
-      "label": "MemoryStore",
+      "id": "lib_src_notification_notificationsettings",
+      "label": "NotificationSettings",
       "_origin": "ast",
       "community": 100,
-      "community_name": "StateStore",
+      "community_name": "@immutable",
       "file_type": "code",
-      "norm_label": "memorystore",
-      "source_file": "app/test/core/music_controller_test.dart",
+      "norm_label": "notificationsettings",
+      "source_file": "lib/src/notification.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_playable_metasimage",
+      "label": "MetasImage",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "code",
+      "norm_label": "metasimage",
+      "source_file": "lib/src/playable.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_playing_playing",
+      "label": "Playing",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "code",
+      "norm_label": "playing",
+      "source_file": "lib/src/playing.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_playing_playingaudio",
+      "label": "PlayingAudio",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "code",
+      "norm_label": "playingaudio",
+      "source_file": "lib/src/playing.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_playing_readingplaylist",
+      "label": "ReadingPlaylist",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "code",
+      "norm_label": "readingplaylist",
+      "source_file": "lib/src/playing.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_playing_realtimeplayinginfos",
+      "label": "RealtimePlayingInfos",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "code",
+      "norm_label": "realtimeplayinginfos",
+      "source_file": "lib/src/playing.dart",
+      "source_location": null
+    },
+    {
+      "id": "annotation_immutable",
+      "label": "@immutable",
+      "_origin": "ast",
+      "community": 100,
+      "community_name": "@immutable",
+      "file_type": "concept",
+      "norm_label": "@immutable",
+      "source_file": null,
       "source_location": null
     },
     {
@@ -9669,28 +9823,6 @@
       "source_location": null
     },
     {
-      "id": "app_lib_core_models_localplaylist",
-      "label": "LocalPlaylist",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "localplaylist",
-      "source_file": "app/lib/core/models.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_models_song",
-      "label": "Song",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "song",
-      "source_file": "app/lib/core/models.dart",
-      "source_location": null
-    },
-    {
       "id": "audio_get",
       "label": "Audio get",
       "_origin": "ast",
@@ -9699,28 +9831,6 @@
       "file_type": "code",
       "norm_label": "audio get",
       "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "lib_src_notification_notificationsettings",
-      "label": "NotificationSettings",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "notificationsettings",
-      "source_file": "lib/src/notification.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_playable_metasimage",
-      "label": "MetasImage",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "metasimage",
-      "source_file": "lib/src/playable.dart",
       "source_location": null
     },
     {
@@ -9922,28 +10032,6 @@
       "source_location": null
     },
     {
-      "id": "lib_src_playing_playing",
-      "label": "Playing",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "playing",
-      "source_file": "lib/src/playing.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_playing_playingaudio",
-      "label": "PlayingAudio",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "playingaudio",
-      "source_file": "lib/src/playing.dart",
-      "source_location": null
-    },
-    {
       "id": "lib_src_playing_playingpercent",
       "label": "playingPercent",
       "_origin": "ast",
@@ -9977,28 +10065,6 @@
       "source_location": null
     },
     {
-      "id": "lib_src_playing_readingplaylist",
-      "label": "ReadingPlaylist",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "readingplaylist",
-      "source_file": "lib/src/playing.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_playing_realtimeplayinginfos",
-      "label": "RealtimePlayingInfos",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "realtimeplayinginfos",
-      "source_file": "lib/src/playing.dart",
-      "source_location": null
-    },
-    {
       "id": "lib_src_playing_tostring",
       "label": "toString",
       "_origin": "ast",
@@ -10018,28 +10084,6 @@
       "file_type": "code",
       "norm_label": "volume",
       "source_file": "lib/src/playing.dart",
-      "source_location": null
-    },
-    {
-      "id": "string_get",
-      "label": "String get",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "code",
-      "norm_label": "string get",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "annotation_immutable",
-      "label": "@immutable",
-      "_origin": "ast",
-      "community": 13,
-      "community_name": "playing.dart",
-      "file_type": "concept",
-      "norm_label": "@immutable",
-      "source_file": null,
       "source_location": null
     },
     {
@@ -10083,127 +10127,6 @@
       "community_name": "String?",
       "file_type": "code",
       "norm_label": "string?",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test",
-      "label": "ui_test.dart",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "ui_test.dart",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_controller",
-      "label": "controller",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "controller",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_gate",
-      "label": "gate",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "gate",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_gatedstore",
-      "label": "GatedStore",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "gatedstore",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_inresults",
-      "label": "inResults",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "inresults",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_library",
-      "label": "library",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "library",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_ui_test_write",
-      "label": "write",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "write",
-      "source_file": "app/test/ui_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "completer",
-      "label": "Completer",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "completer",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "fixtures_memorystore",
-      "label": "fixtures.MemoryStore",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "fixtures.memorystore",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_pocket_music_core_music_controller_dart",
-      "label": "package:pocket_music/core/music_controller.dart",
-      "_origin": "ast",
-      "community": 134,
-      "community_name": "ui_test.dart",
-      "file_type": "code",
-      "norm_label": "package:pocket_music/core/music_controller.dart",
       "source_file": null,
       "source_location": null
     },
@@ -10412,149 +10335,6 @@
       "norm_label": "pocket music \u2014 guide for ai sessions",
       "source_file": "CLAUDE.md",
       "source_location": "L1"
-    },
-    {
-      "id": "app_lib_core_json_state_store",
-      "label": "json_state_store.dart",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "json_state_store.dart",
-      "source_file": "app/lib/core/json_state_store.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_json_state_store_directory",
-      "label": "_directory",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "_directory",
-      "source_file": "app/lib/core/json_state_store.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_json_state_store_file",
-      "label": "_file",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "_file",
-      "source_file": "app/lib/core/json_state_store.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_json_state_store_read",
-      "label": "read",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "read",
-      "source_file": "app/lib/core/json_state_store.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_json_state_store_write",
-      "label": "write",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "write",
-      "source_file": "app/lib/core/json_state_store.dart",
-      "source_location": null
-    },
-    {
-      "id": "dart_convert",
-      "label": "dart:convert",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "dart:convert",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "directory",
-      "label": "Directory?",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "directory?",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_path_provider_path_provider_dart",
-      "label": "package:path_provider/path_provider.dart",
-      "_origin": "ast",
-      "community": 138,
-      "community_name": "json_state_store.dart",
-      "file_type": "code",
-      "norm_label": "package:path_provider/path_provider.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_assets_playback_assetsplayback",
-      "label": "AssetsPlayback",
-      "_origin": "ast",
-      "community": 139,
-      "community_name": "AssetsPlayback",
-      "file_type": "code",
-      "norm_label": "assetsplayback",
-      "source_file": "app/lib/core/assets_playback.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_ports_playbackport",
-      "label": "PlaybackPort",
-      "_origin": "ast",
-      "community": 139,
-      "community_name": "AssetsPlayback",
-      "file_type": "code",
-      "norm_label": "playbackport",
-      "source_file": "app/lib/core/ports.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_ports_remoteplaybackport",
-      "label": "RemotePlaybackPort",
-      "_origin": "ast",
-      "community": 139,
-      "community_name": "AssetsPlayback",
-      "file_type": "code",
-      "norm_label": "remoteplaybackport",
-      "source_file": "app/lib/core/ports.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_test_core_music_controller_test_fakeplayback",
-      "label": "FakePlayback",
-      "_origin": "ast",
-      "community": 139,
-      "community_name": "AssetsPlayback",
-      "file_type": "code",
-      "norm_label": "fakeplayback",
-      "source_file": "app/test/core/music_controller_test.dart",
-      "source_location": null
-    },
-    {
-      "id": "zeroonopen",
-      "label": "ZeroOnOpen",
-      "_origin": "ast",
-      "community": 139,
-      "community_name": "AssetsPlayback",
-      "file_type": "code",
-      "norm_label": "zeroonopen",
-      "source_file": null,
-      "source_location": null
     },
     {
       "id": "app_test_core_music_controller_test",
@@ -11304,6 +11084,18 @@
       "type": "module"
     },
     {
+      "id": "cocoa",
+      "label": "Cocoa",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "cocoa",
+      "source_file": "macos/Classes/AssetsAudioPlayerPlugin.swift",
+      "source_location": "L2",
+      "type": "module"
+    },
+    {
       "id": "example_ios_runner_appdelegate",
       "label": "example/ios/Runner/AppDelegate.swift",
       "_origin": "ast",
@@ -11348,6 +11140,17 @@
       "source_location": ""
     },
     {
+      "id": "example_macos_runner_appdelegate",
+      "label": "macos/Runner/AppDelegate.swift",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "macos/runner/appdelegate.swift",
+      "source_file": "example/macos/Runner/AppDelegate.swift",
+      "source_location": "L1"
+    },
+    {
       "id": "example_macos_runner_appdelegate_swift_bool",
       "label": "Bool",
       "_origin": "ast",
@@ -11357,6 +11160,17 @@
       "norm_label": "bool",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "example_macos_runner_mainflutterwindow",
+      "label": "MainFlutterWindow.swift",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "mainflutterwindow.swift",
+      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
+      "source_location": "L1"
     },
     {
       "id": "flutter",
@@ -11404,6 +11218,18 @@
       "source_location": ""
     },
     {
+      "id": "fluttermacos",
+      "label": "FlutterMacOS",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "fluttermacos",
+      "source_file": "macos/Classes/Music.swift",
+      "source_location": "L6",
+      "type": "module"
+    },
+    {
       "id": "flutterscenedelegate",
       "label": "FlutterSceneDelegate",
       "_origin": "ast",
@@ -11426,6 +11252,17 @@
       "source_location": "L1"
     },
     {
+      "id": "macos_classes_assetsaudioplayerplugin",
+      "label": "AssetsAudioPlayerPlugin.swift",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "assetsaudioplayerplugin.swift",
+      "source_file": "macos/Classes/AssetsAudioPlayerPlugin.swift",
+      "source_location": "L1"
+    },
+    {
       "id": "nsapplication",
       "label": "NSApplication",
       "_origin": "ast",
@@ -11433,6 +11270,17 @@
       "community_name": "PocketMusicLibrary",
       "file_type": "code",
       "norm_label": "nsapplication",
+      "source_file": "",
+      "source_location": ""
+    },
+    {
+      "id": "nswindow",
+      "label": "NSWindow",
+      "_origin": "ast",
+      "community": 15,
+      "community_name": "PocketMusicLibrary",
+      "file_type": "code",
+      "norm_label": "nswindow",
       "source_file": "",
       "source_location": ""
     },
@@ -12287,6 +12135,17 @@
       "source_location": null
     },
     {
+      "id": "string_get",
+      "label": "String get",
+      "_origin": "ast",
+      "community": 18,
+      "community_name": "library_screen.dart",
+      "file_type": "code",
+      "norm_label": "string get",
+      "source_file": null,
+      "source_location": null
+    },
+    {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_kt_bitmap",
       "label": "Bitmap",
       "_origin": "ast",
@@ -12362,83 +12221,6 @@
       "norm_label": "pauseonunplugplayonplug",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/headset/HeadsetStrategy.kt",
       "source_location": "L6"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter",
-      "label": "MediaControlRouter.kt",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "mediacontrolrouter.kt",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L1"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_next",
-      "label": "NEXT",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "next",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_pause",
-      "label": "PAUSE",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "pause",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_play",
-      "label": "PLAY",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "play",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_previous",
-      "label": "PREVIOUS",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "previous",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_stop",
-      "label": "STOP",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "stop",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
-    },
-    {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_toggle",
-      "label": "TOGGLE",
-      "_origin": "ast",
-      "community": 2,
-      "community_name": "Player",
-      "file_type": "code",
-      "norm_label": "toggle",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
-      "source_location": "L7"
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_playbackpositionticker",
@@ -12593,6 +12375,17 @@
       "norm_label": "message",
       "source_file": "",
       "source_location": ""
+    },
+    {
+      "id": "app_lib_core_assets_playback_assetsplayback",
+      "label": "AssetsPlayback",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "ports.dart",
+      "file_type": "code",
+      "norm_label": "assetsplayback",
+      "source_file": "app/lib/core/assets_playback.dart",
+      "source_location": null
     },
     {
       "id": "app_lib_core_ports",
@@ -12782,6 +12575,17 @@
       "source_location": null
     },
     {
+      "id": "app_lib_core_ports_playbackport",
+      "label": "PlaybackPort",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "ports.dart",
+      "file_type": "code",
+      "norm_label": "playbackport",
+      "source_file": "app/lib/core/ports.dart",
+      "source_location": null
+    },
+    {
       "id": "app_lib_core_ports_read",
       "label": "read",
       "_origin": "ast",
@@ -12789,6 +12593,17 @@
       "community_name": "ports.dart",
       "file_type": "code",
       "norm_label": "read",
+      "source_file": "app/lib/core/ports.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_ports_remoteplaybackport",
+      "label": "RemotePlaybackPort",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "ports.dart",
+      "file_type": "code",
+      "norm_label": "remoteplaybackport",
       "source_file": "app/lib/core/ports.dart",
       "source_location": null
     },
@@ -12848,6 +12663,17 @@
       "source_location": null
     },
     {
+      "id": "app_test_core_music_controller_test_fakeplayback",
+      "label": "FakePlayback",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "ports.dart",
+      "file_type": "code",
+      "norm_label": "fakeplayback",
+      "source_file": "app/test/core/music_controller_test.dart",
+      "source_location": null
+    },
+    {
       "id": "duration_position",
       "label": "Duration? position,",
       "_origin": "ast",
@@ -12855,6 +12681,17 @@
       "community_name": "ports.dart",
       "file_type": "code",
       "norm_label": "duration? position,",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "zeroonopen",
+      "label": "ZeroOnOpen",
+      "_origin": "ast",
+      "community": 20,
+      "community_name": "ports.dart",
+      "file_type": "code",
+      "norm_label": "zeroonopen",
       "source_file": null,
       "source_location": null
     },
@@ -13310,92 +13147,81 @@
       "source_location": null
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader",
-      "label": "ImageDownloader.kt",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter",
+      "label": "MediaControlRouter.kt",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "imagedownloader.kt",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/ImageDownloader.kt",
+      "norm_label": "mediacontrolrouter.kt",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
       "source_location": "L1"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_kt_bitmap",
-      "label": "Bitmap",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_next",
+      "label": "NEXT",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "bitmap",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "next",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_imagedownloader_kt_context",
-      "label": "Context",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_pause",
+      "label": "PAUSE",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "context",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "pause",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "app_lib_core_ports_partialimportexception",
-      "label": "PartialImportException",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_play",
+      "label": "PLAY",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "partialimportexception",
-      "source_file": "app/lib/core/ports.dart",
-      "source_location": null
+      "norm_label": "play",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "customtarget",
-      "label": "CustomTarget",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_previous",
+      "label": "PREVIOUS",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "customtarget",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "previous",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "drawable",
-      "label": "Drawable",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_stop",
+      "label": "STOP",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "drawable",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "stop",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
-      "id": "exception",
-      "label": "Exception",
+      "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_action_toggle",
+      "label": "TOGGLE",
       "_origin": "ast",
       "community": 23,
-      "community_name": "ImageDownloader.kt",
+      "community_name": "Action",
       "file_type": "code",
-      "norm_label": "exception",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "transition",
-      "label": "Transition",
-      "_origin": "ast",
-      "community": 23,
-      "community_name": "ImageDownloader.kt",
-      "file_type": "code",
-      "norm_label": "transition",
-      "source_file": "",
-      "source_location": ""
+      "norm_label": "toggle",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/MediaControlRouter.kt",
+      "source_location": "L7"
     },
     {
       "id": "assetaudioplayererror",
@@ -13673,138 +13499,6 @@
       "source_location": null
     },
     {
-      "id": "example_lib_player_songsselector",
-      "label": "SongsSelector.dart",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "songsselector.dart",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_songsselector_audios",
-      "label": "audios",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "audios",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_songsselector_build",
-      "label": "build",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "build",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_songsselector_image",
-      "label": "_image",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "_image",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_songsselector_playing",
-      "label": "playing",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "playing",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_songsselector_songsselector",
-      "label": "SongsSelector",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "songsselector",
-      "source_file": "example/lib/player/SongsSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_volumeselector",
-      "label": "VolumeSelector.dart",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "volumeselector.dart",
-      "source_file": "example/lib/player/VolumeSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_volumeselector_build",
-      "label": "build",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "build",
-      "source_file": "example/lib/player/VolumeSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_volumeselector_volume",
-      "label": "volume",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "volume",
-      "source_file": "example/lib/player/VolumeSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_volumeselector_volumeselector",
-      "label": "VolumeSelector",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "volumeselector",
-      "source_file": "example/lib/player/VolumeSelector.dart",
-      "source_location": null
-    },
-    {
-      "id": "list",
-      "label": "List",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "list",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "package_flutter_neumorphic_flutter_neumorphic_dart",
-      "label": "package:flutter_neumorphic/flutter_neumorphic.dart",
-      "_origin": "ast",
-      "community": 25,
-      "community_name": "example/lib/main.dart",
-      "file_type": "code",
-      "norm_label": "package:flutter_neumorphic/flutter_neumorphic.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
       "id": "player_positionseekwidget_dart",
       "label": "player/PositionSeekWidget.dart",
       "_origin": "ast",
@@ -13827,11 +13521,22 @@
       "source_location": null
     },
     {
+      "id": "app_lib_core_music_controller_musiccontroller",
+      "label": "MusicController",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "musiccontroller",
+      "source_file": "app/lib/core/music_controller.dart",
+      "source_location": null
+    },
+    {
       "id": "app_test_library_navigation_test",
       "label": "library_navigation_test.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "library_navigation_test.dart",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13842,7 +13547,7 @@
       "label": "controller",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "controller",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13853,7 +13558,7 @@
       "label": "inResults",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "inresults",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13864,7 +13569,7 @@
       "label": "largeLibrary",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "largelibrary",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13875,7 +13580,7 @@
       "label": "library",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "library",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13886,7 +13591,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13897,7 +13602,7 @@
       "label": "openLibrary",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "openlibrary",
       "source_file": "app/test/library_navigation_test.dart",
@@ -13908,7 +13613,7 @@
       "label": "preview_test.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "preview_test.dart",
       "source_file": "app/test/preview_test.dart",
@@ -13919,10 +13624,120 @@
       "label": "main",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "app/test/preview_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test",
+      "label": "ui_test.dart",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "ui_test.dart",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_controller",
+      "label": "controller",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "controller",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_gate",
+      "label": "gate",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "gate",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_gatedstore",
+      "label": "GatedStore",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "gatedstore",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_inresults",
+      "label": "inResults",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "inresults",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_library",
+      "label": "library",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "library",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_ui_test_write",
+      "label": "write",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "write",
+      "source_file": "app/test/ui_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "changenotifier",
+      "label": "ChangeNotifier",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "changenotifier",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "completer",
+      "label": "Completer",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "completer",
+      "source_file": null,
       "source_location": null
     },
     {
@@ -13930,7 +13745,7 @@
       "label": "core/music_controller_test.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "core/music_controller_test.dart",
       "source_file": null,
@@ -13941,7 +13756,7 @@
       "label": "dart:io",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "dart:io",
       "source_file": null,
@@ -13952,9 +13767,20 @@
       "label": "dart:ui",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "dart:ui",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "fixtures_memorystore",
+      "label": "fixtures.MemoryStore",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "fixtures.memorystore",
       "source_file": null,
       "source_location": null
     },
@@ -13963,9 +13789,20 @@
       "label": "package:flutter/rendering.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "package:flutter/rendering.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_pocket_music_core_music_controller_dart",
+      "label": "package:pocket_music/core/music_controller.dart",
+      "_origin": "ast",
+      "community": 26,
+      "community_name": "ui_test.dart",
+      "file_type": "code",
+      "norm_label": "package:pocket_music/core/music_controller.dart",
       "source_file": null,
       "source_location": null
     },
@@ -13974,7 +13811,7 @@
       "label": "package:pocket_music/player_app.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "package:pocket_music/player_app.dart",
       "source_file": null,
@@ -13985,7 +13822,7 @@
       "label": "package:pocket_music/ui/song_widgets.dart",
       "_origin": "ast",
       "community": 26,
-      "community_name": "library_navigation_test.dart",
+      "community_name": "ui_test.dart",
       "file_type": "code",
       "norm_label": "package:pocket_music/ui/song_widgets.dart",
       "source_file": null,
@@ -14109,6 +13946,17 @@
       "community_name": "song_widgets.dart",
       "file_type": "code",
       "norm_label": "createstate",
+      "source_file": "app/lib/ui/song_widgets.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_ui_song_widgets_creating",
+      "label": "creating",
+      "_origin": "ast",
+      "community": 27,
+      "community_name": "song_widgets.dart",
+      "file_type": "code",
+      "norm_label": "creating",
       "source_file": "app/lib/ui/song_widgets.dart",
       "source_location": null
     },
@@ -14329,6 +14177,17 @@
       "community_name": "song_widgets.dart",
       "file_type": "code",
       "norm_label": "song",
+      "source_file": "app/lib/ui/song_widgets.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_ui_song_widgets_wait",
+      "label": "wait",
+      "_origin": "ast",
+      "community": 27,
+      "community_name": "song_widgets.dart",
+      "file_type": "code",
+      "norm_label": "wait",
       "source_file": "app/lib/ui/song_widgets.dart",
       "source_location": null
     },
@@ -15631,28 +15490,6 @@
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_myhomepage",
-      "label": "MyHomePage",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "StatefulWidget",
-      "file_type": "code",
-      "norm_label": "myhomepage",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_player",
-      "label": "Player",
-      "_origin": "ast",
-      "community": 31,
-      "community_name": "StatefulWidget",
-      "file_type": "code",
-      "norm_label": "player",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
       "id": "example_lib_main_media_query_myapp",
       "label": "MyApp",
       "_origin": "ast",
@@ -15661,6 +15498,17 @@
       "file_type": "code",
       "norm_label": "myapp",
       "source_file": "example/lib/main_media_query.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_multiples_myapp",
+      "label": "MyApp",
+      "_origin": "ast",
+      "community": 31,
+      "community_name": "StatefulWidget",
+      "file_type": "code",
+      "norm_label": "myapp",
+      "source_file": "example/lib/main_multiples.dart",
       "source_location": null
     },
     {
@@ -15686,14 +15534,14 @@
       "source_location": null
     },
     {
-      "id": "example_lib_main_update_playlist_myhomepage",
-      "label": "MyHomePage",
+      "id": "example_lib_old_main_myapp",
+      "label": "MyApp",
       "_origin": "ast",
       "community": 31,
       "community_name": "StatefulWidget",
       "file_type": "code",
-      "norm_label": "myhomepage",
-      "source_file": "example/lib/main_update_playlist.dart",
+      "norm_label": "myapp",
+      "source_file": "example/lib/old_main.dart",
       "source_location": null
     },
     {
@@ -16372,7 +16220,7 @@
       "label": "main_loop.dart",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "main_loop.dart",
       "source_file": "example/lib/main_loop.dart",
@@ -16383,7 +16231,7 @@
       "label": "_assetsAudioPlayer",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "_assetsaudioplayer",
       "source_file": "example/lib/main_loop.dart",
@@ -16394,7 +16242,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "example/lib/main_loop.dart",
@@ -16405,7 +16253,7 @@
       "label": "createState",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "createstate",
       "source_file": "example/lib/main_loop.dart",
@@ -16416,7 +16264,7 @@
       "label": "initState",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "initstate",
       "source_file": "example/lib/main_loop.dart",
@@ -16427,7 +16275,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "example/lib/main_loop.dart",
@@ -16438,7 +16286,7 @@
       "label": "MyApp",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "myapp",
       "source_file": "example/lib/main_loop.dart",
@@ -16449,11 +16297,33 @@
       "label": "_MyAppState",
       "_origin": "ast",
       "community": 39,
-      "community_name": "main_loop.dart",
+      "community_name": "AssetsAudioPlayer.swift",
       "file_type": "code",
       "norm_label": "_myappstate",
       "source_file": "example/lib/main_loop.dart",
       "source_location": null
+    },
+    {
+      "id": "lib_src_builders_player_builders_ext_assetaudioplayerbuilder",
+      "label": "AssetAudioPlayerBuilder",
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "AssetsAudioPlayer.swift",
+      "file_type": "code",
+      "norm_label": "assetaudioplayerbuilder",
+      "source_file": "lib/src/builders/player_builders_ext.dart",
+      "source_location": null
+    },
+    {
+      "id": "macos_classes_assetsaudioplayer",
+      "label": "AssetsAudioPlayer.swift",
+      "_origin": "ast",
+      "community": 39,
+      "community_name": "AssetsAudioPlayer.swift",
+      "file_type": "code",
+      "norm_label": "assetsaudioplayer.swift",
+      "source_file": "macos/Classes/AssetsAudioPlayer.swift",
+      "source_location": "L1"
     },
     {
       "id": "avaudioplayerdelegate",
@@ -18450,7 +18320,7 @@
       "label": "main_multiples.dart",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "main_multiples.dart",
       "source_file": "example/lib/main_multiples.dart",
@@ -18461,7 +18331,7 @@
       "label": "_assetsAudioPlayer",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "_assetsaudioplayer",
       "source_file": "example/lib/main_multiples.dart",
@@ -18472,7 +18342,7 @@
       "label": "audios",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "audios",
       "source_file": "example/lib/main_multiples.dart",
@@ -18483,7 +18353,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "example/lib/main_multiples.dart",
@@ -18494,7 +18364,7 @@
       "label": "createState",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "createstate",
       "source_file": "example/lib/main_multiples.dart",
@@ -18505,7 +18375,7 @@
       "label": "dispose",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "dispose",
       "source_file": "example/lib/main_multiples.dart",
@@ -18516,7 +18386,7 @@
       "label": "find",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "find",
       "source_file": "example/lib/main_multiples.dart",
@@ -18527,7 +18397,7 @@
       "label": "initState",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "initstate",
       "source_file": "example/lib/main_multiples.dart",
@@ -18538,20 +18408,9 @@
       "label": "main",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "main",
-      "source_file": "example/lib/main_multiples.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_multiples_myapp",
-      "label": "MyApp",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "myapp",
       "source_file": "example/lib/main_multiples.dart",
       "source_location": null
     },
@@ -18560,7 +18419,7 @@
       "label": "myAudio",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "myaudio",
       "source_file": "example/lib/main_multiples.dart",
@@ -18571,7 +18430,7 @@
       "label": "PlayerWidget",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "playerwidget",
       "source_file": "example/lib/main_multiples.dart",
@@ -18582,76 +18441,10 @@
       "label": "_PlayerWidgetState",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "_playerwidgetstate",
       "source_file": "example/lib/main_multiples.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_model_myaudio",
-      "label": "MyAudio.dart",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "myaudio.dart",
-      "source_file": "example/lib/player/model/MyAudio.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_model_myaudio_audio",
-      "label": "audio",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "audio",
-      "source_file": "example/lib/player/model/MyAudio.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_model_myaudio_imageurl",
-      "label": "imageUrl",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "imageurl",
-      "source_file": "example/lib/player/model/MyAudio.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_model_myaudio_myaudio",
-      "label": "MyAudio",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "myaudio",
-      "source_file": "example/lib/player/model/MyAudio.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_player_model_myaudio_name",
-      "label": "name",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "name",
-      "source_file": "example/lib/player/model/MyAudio.dart",
-      "source_location": null
-    },
-    {
-      "id": "package_assets_audio_player_assets_audio_player_dart",
-      "label": "package:assets_audio_player/assets_audio_player.dart",
-      "_origin": "ast",
-      "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
-      "file_type": "code",
-      "norm_label": "package:assets_audio_player/assets_audio_player.dart",
-      "source_file": null,
       "source_location": null
     },
     {
@@ -18659,7 +18452,7 @@
       "label": "package:assets_audio_player_example/player/PlayingControlsSmall.dart",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "package:assets_audio_player_example/player/playingcontrolssmall.dart",
       "source_file": null,
@@ -18670,7 +18463,7 @@
       "label": "player/model/MyAudio.dart",
       "_origin": "ast",
       "community": 49,
-      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "community_name": "main_multiples.dart",
       "file_type": "code",
       "norm_label": "player/model/myaudio.dart",
       "source_file": null,
@@ -19260,17 +19053,6 @@
       "source_location": null
     },
     {
-      "id": "example_lib_old_main_myapp",
-      "label": "MyApp",
-      "_origin": "ast",
-      "community": 50,
-      "community_name": "old_main.dart",
-      "file_type": "code",
-      "norm_label": "myapp",
-      "source_file": "example/lib/old_main.dart",
-      "source_location": null
-    },
-    {
       "id": "example_lib_old_main_twodigitminutes",
       "label": "twoDigitMinutes",
       "_origin": "ast",
@@ -19322,17 +19104,6 @@
       "community_name": "player_builders_ext.dart",
       "file_type": "code",
       "norm_label": "player_builders_ext.dart",
-      "source_file": "lib/src/builders/player_builders_ext.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_builders_player_builders_ext_assetaudioplayerbuilder",
-      "label": "AssetAudioPlayerBuilder",
-      "_origin": "ast",
-      "community": 51,
-      "community_name": "player_builders_ext.dart",
-      "file_type": "code",
-      "norm_label": "assetaudioplayerbuilder",
       "source_file": "lib/src/builders/player_builders_ext.dart",
       "source_location": null
     },
@@ -20250,23 +20021,11 @@
       "source_location": null
     },
     {
-      "id": "cocoa",
-      "label": "Cocoa",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "cocoa",
-      "source_file": "macos/Classes/AssetsAudioPlayerPlugin.swift",
-      "source_location": "L2",
-      "type": "module"
-    },
-    {
       "id": "example_lib_main_cache",
       "label": "main_cache.dart",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "main_cache.dart",
       "source_file": "example/lib/main_cache.dart",
@@ -20277,7 +20036,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "example/lib/main_cache.dart",
@@ -20288,7 +20047,7 @@
       "label": "createState",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "createstate",
       "source_file": "example/lib/main_cache.dart",
@@ -20299,7 +20058,7 @@
       "label": "downloadingProgress",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "downloadingprogress",
       "source_file": "example/lib/main_cache.dart",
@@ -20310,7 +20069,7 @@
       "label": "initState",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "initstate",
       "source_file": "example/lib/main_cache.dart",
@@ -20321,7 +20080,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "example/lib/main_cache.dart",
@@ -20332,7 +20091,7 @@
       "label": "mp3Url",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "mp3url",
       "source_file": "example/lib/main_cache.dart",
@@ -20343,7 +20102,7 @@
       "label": "MyApp",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "myapp",
       "source_file": "example/lib/main_cache.dart",
@@ -20354,7 +20113,7 @@
       "label": "MyHomePage",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "myhomepage",
       "source_file": "example/lib/main_cache.dart",
@@ -20365,7 +20124,7 @@
       "label": "_player",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "_player",
       "source_file": "example/lib/main_cache.dart",
@@ -20376,7 +20135,7 @@
       "label": "playerWidget",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "playerwidget",
       "source_file": "example/lib/main_cache.dart",
@@ -20387,78 +20146,11 @@
       "label": "title",
       "_origin": "ast",
       "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
+      "community_name": "main_cache.dart",
       "file_type": "code",
       "norm_label": "title",
       "source_file": "example/lib/main_cache.dart",
       "source_location": null
-    },
-    {
-      "id": "example_macos_runner_appdelegate",
-      "label": "macos/Runner/AppDelegate.swift",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "macos/runner/appdelegate.swift",
-      "source_file": "example/macos/Runner/AppDelegate.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "example_macos_runner_mainflutterwindow",
-      "label": "MainFlutterWindow.swift",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "mainflutterwindow.swift",
-      "source_file": "example/macos/Runner/MainFlutterWindow.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "fluttermacos",
-      "label": "FlutterMacOS",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "fluttermacos",
-      "source_file": "macos/Classes/Music.swift",
-      "source_location": "L6",
-      "type": "module"
-    },
-    {
-      "id": "macos_classes_assetsaudioplayer",
-      "label": "AssetsAudioPlayer.swift",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "assetsaudioplayer.swift",
-      "source_file": "macos/Classes/AssetsAudioPlayer.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "macos_classes_assetsaudioplayerplugin",
-      "label": "AssetsAudioPlayerPlugin.swift",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "assetsaudioplayerplugin.swift",
-      "source_file": "macos/Classes/AssetsAudioPlayerPlugin.swift",
-      "source_location": "L1"
-    },
-    {
-      "id": "nswindow",
-      "label": "NSWindow",
-      "_origin": "ast",
-      "community": 57,
-      "community_name": "AssetsAudioPlayer.swift",
-      "file_type": "code",
-      "norm_label": "nswindow",
-      "source_file": "",
-      "source_location": ""
     },
     {
       "id": "example_lib_main_insert",
@@ -22012,39 +21704,6 @@
       "source_location": null
     },
     {
-      "id": "app_lib_main",
-      "label": "app/lib/main.dart",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "app/lib/main.dart",
-      "source_file": "app/lib/main.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_main_controller",
-      "label": "controller",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "controller",
-      "source_file": "app/lib/main.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_main_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "app/lib/main.dart",
-      "source_location": null
-    },
-    {
       "id": "app_lib_ui_music_theme",
       "label": "music_theme.dart",
       "_origin": "ast",
@@ -22144,50 +21803,6 @@
       "source_location": null
     },
     {
-      "id": "core_assets_playback_dart",
-      "label": "core/assets_playback.dart",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "core/assets_playback.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "core_json_state_store_dart",
-      "label": "core/json_state_store.dart",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "core/json_state_store.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "core_platform_library_dart",
-      "label": "core/platform_library.dart",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "core/platform_library.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "dart_async",
-      "label": "dart:async",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "dart:async",
-      "source_file": null,
-      "source_location": null
-    },
-    {
       "id": "package_flutter_material_dart",
       "label": "package:flutter/material.dart",
       "_origin": "ast",
@@ -22195,17 +21810,6 @@
       "community_name": "package:flutter/material.dart",
       "file_type": "code",
       "norm_label": "package:flutter/material.dart",
-      "source_file": null,
-      "source_location": null
-    },
-    {
-      "id": "player_app_dart",
-      "label": "player_app.dart",
-      "_origin": "ast",
-      "community": 65,
-      "community_name": "package:flutter/material.dart",
-      "file_type": "code",
-      "norm_label": "player_app.dart",
       "source_file": null,
       "source_location": null
     },
@@ -22306,6 +21910,83 @@
       "file_type": "code",
       "norm_label": "transform",
       "source_file": "lib/src/cache/cache_manager.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_network_settings",
+      "label": "network_settings.dart",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "network_settings.dart",
+      "source_file": "lib/src/network_settings.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_network_settings_defaultheaders",
+      "label": "defaultHeaders",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "defaultheaders",
+      "source_file": "lib/src/network_settings.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_network_settings_networksettings",
+      "label": "NetworkSettings",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "networksettings",
+      "source_file": "lib/src/network_settings.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_utils",
+      "label": "utils.dart",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "utils.dart",
+      "source_file": "lib/src/utils.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_utils_addifnotnull",
+      "label": "addIfNotNull",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "addifnotnull",
+      "source_file": "lib/src/utils.dart",
+      "source_location": null
+    },
+    {
+      "id": "lib_src_utils_maputils",
+      "label": "MapUtils",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "maputils",
+      "source_file": "lib/src/utils.dart",
+      "source_location": null
+    },
+    {
+      "id": "map",
+      "label": "Map",
+      "_origin": "ast",
+      "community": 66,
+      "community_name": "cache_manager.dart",
+      "file_type": "code",
+      "norm_label": "map",
+      "source_file": null,
       "source_location": null
     },
     {
@@ -22683,168 +22364,146 @@
       "source_location": ""
     },
     {
-      "id": "example_lib_main_local_file",
-      "label": "main_local_file.dart",
+      "id": "example_lib_player_model_myaudio",
+      "label": "MyAudio.dart",
       "_origin": "ast",
       "community": 71,
-      "community_name": "main_local_file.dart",
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
       "file_type": "code",
-      "norm_label": "main_local_file.dart",
-      "source_file": "example/lib/main_local_file.dart",
+      "norm_label": "myaudio.dart",
+      "source_file": "example/lib/player/model/MyAudio.dart",
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_build",
+      "id": "example_lib_player_model_myaudio_audio",
+      "label": "audio",
+      "_origin": "ast",
+      "community": 71,
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "file_type": "code",
+      "norm_label": "audio",
+      "source_file": "example/lib/player/model/MyAudio.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_model_myaudio_imageurl",
+      "label": "imageUrl",
+      "_origin": "ast",
+      "community": 71,
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "file_type": "code",
+      "norm_label": "imageurl",
+      "source_file": "example/lib/player/model/MyAudio.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_model_myaudio_myaudio",
+      "label": "MyAudio",
+      "_origin": "ast",
+      "community": 71,
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "file_type": "code",
+      "norm_label": "myaudio",
+      "source_file": "example/lib/player/model/MyAudio.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_model_myaudio_name",
+      "label": "name",
+      "_origin": "ast",
+      "community": 71,
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "file_type": "code",
+      "norm_label": "name",
+      "source_file": "example/lib/player/model/MyAudio.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_volumeselector",
+      "label": "VolumeSelector.dart",
+      "_origin": "ast",
+      "community": 71,
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
+      "file_type": "code",
+      "norm_label": "volumeselector.dart",
+      "source_file": "example/lib/player/VolumeSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_volumeselector_build",
       "label": "build",
       "_origin": "ast",
       "community": 71,
-      "community_name": "main_local_file.dart",
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
       "file_type": "code",
       "norm_label": "build",
-      "source_file": "example/lib/main_local_file.dart",
+      "source_file": "example/lib/player/VolumeSelector.dart",
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_createstate",
-      "label": "createState",
+      "id": "example_lib_player_volumeselector_volume",
+      "label": "volume",
       "_origin": "ast",
       "community": 71,
-      "community_name": "main_local_file.dart",
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
       "file_type": "code",
-      "norm_label": "createstate",
-      "source_file": "example/lib/main_local_file.dart",
+      "norm_label": "volume",
+      "source_file": "example/lib/player/VolumeSelector.dart",
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_dio",
-      "label": "dio",
+      "id": "example_lib_player_volumeselector_volumeselector",
+      "label": "VolumeSelector",
       "_origin": "ast",
       "community": 71,
-      "community_name": "main_local_file.dart",
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
       "file_type": "code",
-      "norm_label": "dio",
-      "source_file": "example/lib/main_local_file.dart",
+      "norm_label": "volumeselector",
+      "source_file": "example/lib/player/VolumeSelector.dart",
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_downloadbutton",
-      "label": "_downloadButton",
+      "id": "package_assets_audio_player_assets_audio_player_dart",
+      "label": "package:assets_audio_player/assets_audio_player.dart",
       "_origin": "ast",
       "community": 71,
-      "community_name": "main_local_file.dart",
+      "community_name": "package:assets_audio_player/assets_audio_player.dart",
       "file_type": "code",
-      "norm_label": "_downloadbutton",
-      "source_file": "example/lib/main_local_file.dart",
+      "norm_label": "package:assets_audio_player/assets_audio_player.dart",
+      "source_file": null,
       "source_location": null
     },
     {
-      "id": "example_lib_main_local_file_downloadedfilepath",
-      "label": "downloadedFilePath",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "downloadedfilepath",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_downloadfileto",
-      "label": "downloadFileTo",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "downloadfileto",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_downloadingprogress",
-      "label": "downloadingProgress",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "downloadingprogress",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_initstate",
-      "label": "initState",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "initstate",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_localpath",
-      "label": "localPath",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "localpath",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_main",
-      "label": "main",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "main",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_mp3url",
-      "label": "mp3Url",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "mp3url",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_myapp",
-      "label": "MyApp",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "myapp",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "example_lib_main_local_file_title",
-      "label": "title",
-      "_origin": "ast",
-      "community": 71,
-      "community_name": "main_local_file.dart",
-      "file_type": "code",
-      "norm_label": "title",
-      "source_file": "example/lib/main_local_file.dart",
-      "source_location": null
-    },
-    {
-      "id": "app_lib_core_music_controller_musiccontroller",
-      "label": "MusicController",
+      "id": "app_lib_main",
+      "label": "app/lib/main.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
-      "norm_label": "musiccontroller",
-      "source_file": "app/lib/core/music_controller.dart",
+      "norm_label": "app/lib/main.dart",
+      "source_file": "app/lib/main.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_main_controller",
+      "label": "controller",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "controller",
+      "source_file": "app/lib/main.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_main_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "app/lib/main.dart",
       "source_location": null
     },
     {
@@ -22852,7 +22511,7 @@
       "label": "player_app.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "player_app.dart",
       "source_file": "app/lib/player_app.dart",
@@ -22863,7 +22522,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "app/lib/player_app.dart",
@@ -22874,7 +22533,7 @@
       "label": "controller",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "controller",
       "source_file": "app/lib/player_app.dart",
@@ -22885,20 +22544,31 @@
       "label": "PocketMusicApp",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "pocketmusicapp",
       "source_file": "app/lib/player_app.dart",
       "source_location": null
     },
     {
-      "id": "changenotifier",
-      "label": "ChangeNotifier",
+      "id": "core_assets_playback_dart",
+      "label": "core/assets_playback.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
-      "norm_label": "changenotifier",
+      "norm_label": "core/assets_playback.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "core_json_state_store_dart",
+      "label": "core/json_state_store.dart",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "core/json_state_store.dart",
       "source_file": null,
       "source_location": null
     },
@@ -22907,9 +22577,42 @@
       "label": "../core/music_controller.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "../core/music_controller.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "core_platform_library_dart",
+      "label": "core/platform_library.dart",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "core/platform_library.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "dart_async",
+      "label": "dart:async",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "dart:async",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "player_app_dart",
+      "label": "player_app.dart",
+      "_origin": "ast",
+      "community": 72,
+      "community_name": "dart:async",
+      "file_type": "code",
+      "norm_label": "player_app.dart",
       "source_file": null,
       "source_location": null
     },
@@ -22918,7 +22621,7 @@
       "label": "ui/library_screen.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "ui/library_screen.dart",
       "source_file": null,
@@ -22929,7 +22632,7 @@
       "label": "ui/music_theme.dart",
       "_origin": "ast",
       "community": 72,
-      "community_name": "MusicController",
+      "community_name": "dart:async",
       "file_type": "code",
       "norm_label": "ui/music_theme.dart",
       "source_file": null,
@@ -23377,11 +23080,297 @@
       "source_location": ""
     },
     {
+      "id": "app_lib_core_json_state_store",
+      "label": "json_state_store.dart",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "json_state_store.dart",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_json_state_store_directory",
+      "label": "_directory",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "_directory",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_json_state_store_file",
+      "label": "_file",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "_file",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_json_state_store_jsonstatestore",
+      "label": "JsonStateStore",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "jsonstatestore",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_json_state_store_read",
+      "label": "read",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "read",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_json_state_store_write",
+      "label": "write",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "write",
+      "source_file": "app/lib/core/json_state_store.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_lib_core_ports_statestore",
+      "label": "StateStore",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "statestore",
+      "source_file": "app/lib/core/ports.dart",
+      "source_location": null
+    },
+    {
+      "id": "app_test_core_music_controller_test_memorystore",
+      "label": "MemoryStore",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "memorystore",
+      "source_file": "app/test/core/music_controller_test.dart",
+      "source_location": null
+    },
+    {
+      "id": "dart_convert",
+      "label": "dart:convert",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "dart:convert",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "directory",
+      "label": "Directory?",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "directory?",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file",
+      "label": "main_local_file.dart",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "main_local_file.dart",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_build",
+      "label": "build",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "build",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_createstate",
+      "label": "createState",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "createstate",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_dio",
+      "label": "dio",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "dio",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_downloadbutton",
+      "label": "_downloadButton",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "_downloadbutton",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_downloadedfilepath",
+      "label": "downloadedFilePath",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "downloadedfilepath",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_downloadfileto",
+      "label": "downloadFileTo",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "downloadfileto",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_downloadingprogress",
+      "label": "downloadingProgress",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "downloadingprogress",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_initstate",
+      "label": "initState",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "initstate",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_localpath",
+      "label": "localPath",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "localpath",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_main",
+      "label": "main",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "main",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_mp3url",
+      "label": "mp3Url",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "mp3url",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_myapp",
+      "label": "MyApp",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "myapp",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_myhomepage",
+      "label": "MyHomePage",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "myhomepage",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_player",
+      "label": "Player",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "player",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_local_file_title",
+      "label": "title",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "title",
+      "source_file": "example/lib/main_local_file.dart",
+      "source_location": null
+    },
+    {
       "id": "example_lib_main_update_playlist",
       "label": "main_update_playlist.dart",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "main_update_playlist.dart",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23392,7 +23381,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23403,7 +23392,7 @@
       "label": "createState",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "createstate",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23414,7 +23403,7 @@
       "label": "dio",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "dio",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23425,7 +23414,7 @@
       "label": "downloadFileTo",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "downloadfileto",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23436,7 +23425,7 @@
       "label": "downloadingProgress",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "downloadingprogress",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23447,7 +23436,7 @@
       "label": "_downloadInParallel",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "_downloadinparallel",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23458,7 +23447,7 @@
       "label": "initState",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "initstate",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23469,7 +23458,7 @@
       "label": "main",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "main",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23480,9 +23469,20 @@
       "label": "mp3Url",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "mp3url",
+      "source_file": "example/lib/main_update_playlist.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_main_update_playlist_myhomepage",
+      "label": "MyHomePage",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "myhomepage",
       "source_file": "example/lib/main_update_playlist.dart",
       "source_location": null
     },
@@ -23491,7 +23491,7 @@
       "label": "_player",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "_player",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23502,7 +23502,7 @@
       "label": "_playingButton",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "_playingbutton",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23513,7 +23513,7 @@
       "label": "playlist",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "playlist",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23524,7 +23524,7 @@
       "label": "title",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "title",
       "source_file": "example/lib/main_update_playlist.dart",
@@ -23535,9 +23535,20 @@
       "label": "package:dio/dio.dart",
       "_origin": "ast",
       "community": 8,
-      "community_name": "main_update_playlist.dart",
+      "community_name": "main_local_file.dart",
       "file_type": "code",
       "norm_label": "package:dio/dio.dart",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_path_provider_path_provider_dart",
+      "label": "package:path_provider/path_provider.dart",
+      "_origin": "ast",
+      "community": 8,
+      "community_name": "main_local_file.dart",
+      "file_type": "code",
+      "norm_label": "package:path_provider/path_provider.dart",
       "source_file": null,
       "source_location": null
     },
@@ -23598,83 +23609,6 @@
       "norm_label": "getting started",
       "source_file": "example/README.md",
       "source_location": "L147"
-    },
-    {
-      "id": "lib_src_network_settings",
-      "label": "network_settings.dart",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "network_settings.dart",
-      "source_file": "lib/src/network_settings.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_network_settings_defaultheaders",
-      "label": "defaultHeaders",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "defaultheaders",
-      "source_file": "lib/src/network_settings.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_network_settings_networksettings",
-      "label": "NetworkSettings",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "networksettings",
-      "source_file": "lib/src/network_settings.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_utils",
-      "label": "utils.dart",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "utils.dart",
-      "source_file": "lib/src/utils.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_utils_addifnotnull",
-      "label": "addIfNotNull",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "addifnotnull",
-      "source_file": "lib/src/utils.dart",
-      "source_location": null
-    },
-    {
-      "id": "lib_src_utils_maputils",
-      "label": "MapUtils",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "maputils",
-      "source_file": "lib/src/utils.dart",
-      "source_location": null
-    },
-    {
-      "id": "map",
-      "label": "Map",
-      "_origin": "ast",
-      "community": 83,
-      "community_name": "Map",
-      "file_type": "code",
-      "norm_label": "map",
-      "source_file": null,
-      "source_location": null
     },
     {
       "id": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_audiometas",
@@ -24251,7 +24185,7 @@
       "label": "ForwardRewindSelector.dart",
       "_origin": "ast",
       "community": 94,
-      "community_name": "ForwardRewindSelector.dart",
+      "community_name": "List",
       "file_type": "code",
       "norm_label": "forwardrewindselector.dart",
       "source_file": "example/lib/player/ForwardRewindSelector.dart",
@@ -24262,7 +24196,7 @@
       "label": "build",
       "_origin": "ast",
       "community": 94,
-      "community_name": "ForwardRewindSelector.dart",
+      "community_name": "List",
       "file_type": "code",
       "norm_label": "build",
       "source_file": "example/lib/player/ForwardRewindSelector.dart",
@@ -24273,7 +24207,7 @@
       "label": "_button",
       "_origin": "ast",
       "community": 94,
-      "community_name": "ForwardRewindSelector.dart",
+      "community_name": "List",
       "file_type": "code",
       "norm_label": "_button",
       "source_file": "example/lib/player/ForwardRewindSelector.dart",
@@ -24284,7 +24218,7 @@
       "label": "ForwardRewindSelector",
       "_origin": "ast",
       "community": 94,
-      "community_name": "ForwardRewindSelector.dart",
+      "community_name": "List",
       "file_type": "code",
       "norm_label": "forwardrewindselector",
       "source_file": "example/lib/player/ForwardRewindSelector.dart",
@@ -24295,10 +24229,98 @@
       "label": "speed",
       "_origin": "ast",
       "community": 94,
-      "community_name": "ForwardRewindSelector.dart",
+      "community_name": "List",
       "file_type": "code",
       "norm_label": "speed",
       "source_file": "example/lib/player/ForwardRewindSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector",
+      "label": "SongsSelector.dart",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "songsselector.dart",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector_audios",
+      "label": "audios",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "audios",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector_build",
+      "label": "build",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "build",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector_image",
+      "label": "_image",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "_image",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector_playing",
+      "label": "playing",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "playing",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "example_lib_player_songsselector_songsselector",
+      "label": "SongsSelector",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "songsselector",
+      "source_file": "example/lib/player/SongsSelector.dart",
+      "source_location": null
+    },
+    {
+      "id": "list",
+      "label": "List",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "list",
+      "source_file": null,
+      "source_location": null
+    },
+    {
+      "id": "package_flutter_neumorphic_flutter_neumorphic_dart",
+      "label": "package:flutter_neumorphic/flutter_neumorphic.dart",
+      "_origin": "ast",
+      "community": 94,
+      "community_name": "List",
+      "file_type": "code",
+      "norm_label": "package:flutter_neumorphic/flutter_neumorphic.dart",
+      "source_file": null,
       "source_location": null
     },
     {
@@ -24846,7 +24868,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L170",
+      "source_location": "L174",
       "weight": 1.0
     },
     {
@@ -24858,7 +24880,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L179",
+      "source_location": "L183",
       "weight": 1.0
     },
     {
@@ -24870,7 +24892,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L264",
+      "source_location": "L268",
       "weight": 1.0
     },
     {
@@ -24882,7 +24904,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L269",
+      "source_location": "L273",
       "weight": 1.0
     },
     {
@@ -24894,7 +24916,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L279",
+      "source_location": "L283",
       "weight": 1.0
     },
     {
@@ -24906,7 +24928,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L283",
+      "source_location": "L287",
       "weight": 1.0
     },
     {
@@ -24918,7 +24940,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L354",
+      "source_location": "L358",
       "weight": 1.0
     },
     {
@@ -24930,7 +24952,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L363",
+      "source_location": "L367",
       "weight": 1.0
     },
     {
@@ -24942,7 +24964,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L363",
+      "source_location": "L367",
       "weight": 1.0
     },
     {
@@ -24954,7 +24976,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L372",
+      "source_location": "L376",
       "weight": 1.0
     },
     {
@@ -24966,7 +24988,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L380",
+      "source_location": "L384",
       "weight": 1.0
     },
     {
@@ -24978,24 +25000,36 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L398",
+      "source_location": "L402",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onmediabuttonevent",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onmediabuttonevent",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L318",
+      "source_location": "L322",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onpause",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onpause",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
+      "relation": "calls",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "context": "call",
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L304",
+      "weight": 1.0
+    },
+    {
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onplay",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -25006,20 +25040,20 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onplay",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptonext",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L296",
+      "source_location": "L316",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptonext",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptoprevious",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -25030,8 +25064,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptoprevious",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onstop",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "calls",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -25039,18 +25073,6 @@
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
       "source_location": "L308",
-      "weight": 1.0
-    },
-    {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onstop",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
-      "relation": "calls",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "context": "call",
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L304",
       "weight": 1.0
     },
     {
@@ -25062,7 +25084,7 @@
       "confidence_score": 1.0,
       "context": "call",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L237",
+      "source_location": "L241",
       "weight": 1.0
     },
     {
@@ -31200,7 +31222,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L169",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -31212,7 +31234,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L176",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -31224,11 +31246,11 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L262",
+      "source_location": "L266",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_mediacontrolrouter_mediacontrolrouter",
       "relation": "references",
       "_origin": "ast",
@@ -31236,11 +31258,11 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L322",
+      "source_location": "L326",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onmediabuttonevent",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onmediabuttonevent",
       "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_kt_intent",
       "relation": "references",
       "_origin": "ast",
@@ -31248,7 +31270,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L315",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
@@ -31260,7 +31282,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L234",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -31272,7 +31294,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L222",
+      "source_location": "L226",
       "weight": 1.0
     },
     {
@@ -31284,7 +31306,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L218",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -31296,7 +31318,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L214",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -31308,7 +31330,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L226",
+      "source_location": "L230",
       "weight": 1.0
     },
     {
@@ -31320,7 +31342,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L207",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -31332,7 +31354,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L230",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -31344,7 +31366,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -31368,7 +31390,7 @@
       "confidence_score": 1.0,
       "context": "parameter_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L478",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -33777,7 +33799,7 @@
       "confidence_score": 1.0,
       "context": "return_type",
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -36867,13 +36889,13 @@
     },
     {
       "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
       "relation": "contains",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L294",
+      "source_location": "L298",
       "weight": 1.0
     },
     {
@@ -42697,6 +42719,17 @@
     },
     {
       "source": "app_lib_ui_song_widgets",
+      "target": "app_lib_ui_song_widgets_creating",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/lib/ui/song_widgets.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "app_lib_ui_song_widgets",
       "target": "app_lib_ui_song_widgets_dispose",
       "relation": "defines",
       "_origin": "ast",
@@ -42973,6 +43006,17 @@
     {
       "source": "app_lib_ui_song_widgets",
       "target": "app_lib_ui_song_widgets_songtile",
+      "relation": "defines",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/lib/ui/song_widgets.dart",
+      "source_location": null,
+      "weight": 1.0
+    },
+    {
+      "source": "app_lib_ui_song_widgets",
+      "target": "app_lib_ui_song_widgets_wait",
       "relation": "defines",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -54620,14 +54664,14 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
       "relation": "inherits",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L294",
+      "source_location": "L298",
       "weight": 1.0
     },
     {
@@ -56541,7 +56585,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L169",
+      "source_location": "L173",
       "weight": 1.0
     },
     {
@@ -56552,7 +56596,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L176",
+      "source_location": "L180",
       "weight": 1.0
     },
     {
@@ -56563,7 +56607,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L207",
+      "source_location": "L211",
       "weight": 1.0
     },
     {
@@ -56574,7 +56618,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L214",
+      "source_location": "L218",
       "weight": 1.0
     },
     {
@@ -56585,7 +56629,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L218",
+      "source_location": "L222",
       "weight": 1.0
     },
     {
@@ -56596,7 +56640,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L222",
+      "source_location": "L226",
       "weight": 1.0
     },
     {
@@ -56607,7 +56651,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L226",
+      "source_location": "L230",
       "weight": 1.0
     },
     {
@@ -56618,7 +56662,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L230",
+      "source_location": "L234",
       "weight": 1.0
     },
     {
@@ -56629,7 +56673,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L234",
+      "source_location": "L238",
       "weight": 1.0
     },
     {
@@ -56640,7 +56684,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L256",
+      "source_location": "L260",
       "weight": 1.0
     },
     {
@@ -56651,7 +56695,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L450",
+      "source_location": "L454",
       "weight": 1.0
     },
     {
@@ -56662,7 +56706,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L468",
+      "source_location": "L472",
       "weight": 1.0
     },
     {
@@ -56673,7 +56717,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L478",
+      "source_location": "L482",
       "weight": 1.0
     },
     {
@@ -56684,7 +56728,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L486",
+      "source_location": "L490",
       "weight": 1.0
     },
     {
@@ -56695,7 +56739,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L490",
+      "source_location": "L494",
       "weight": 1.0
     },
     {
@@ -56706,7 +56750,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L494",
+      "source_location": "L498",
       "weight": 1.0
     },
     {
@@ -56743,19 +56787,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onplay",
-      "relation": "method",
-      "_origin": "ast",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L295",
-      "weight": 1.0
-    },
-    {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onpause",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onplay",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -56765,8 +56798,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onstop",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onpause",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -56776,8 +56809,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptoprevious",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onstop",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -56787,8 +56820,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onskiptonext",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptoprevious",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -56798,8 +56831,8 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onmediabuttonevent",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onskiptonext",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
@@ -56809,25 +56842,36 @@
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_dispatch",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onmediabuttonevent",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L322",
+      "source_location": "L319",
       "weight": 1.0
     },
     {
-      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294",
-      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l294_onseekto",
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_dispatch",
       "relation": "method",
       "_origin": "ast",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
-      "source_location": "L332",
+      "source_location": "L326",
+      "weight": 1.0
+    },
+    {
+      "source": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298",
+      "target": "android_src_main_kotlin_com_github_florent37_assets_audio_player_notification_notificationservice_notificationservice_displaynotification_object_callback_l298_onseekto",
+      "relation": "method",
+      "_origin": "ast",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "android/src/main/kotlin/com/github/florent37/assets_audio_player/notification/NotificationService.kt",
+      "source_location": "L336",
       "weight": 1.0
     },
     {
@@ -60395,5 +60439,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "e5c193762c504bc2e526ae7666a239788058c9fc"
+  "built_at_commit": "bc161cb38aa17f4621afb3738b2eb70d06b6c263"
 }

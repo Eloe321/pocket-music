@@ -1,16 +1,16 @@
 # Graph Report - pocket-music  (2026-11-28)
 
 ## Corpus Check
-- 163 files · ~142,461 words
+- 163 files · ~142,850 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2159 nodes · 3142 edges · 148 communities (102 shown, 31 thin omitted)
+- 2161 nodes · 3144 edges · 144 communities (98 shown, 31 thin omitted)
 - Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `e5c19376`
+- Built from commit: `bc161cb3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -23,7 +23,7 @@
 - player_group.dart
 - audio_widget.dart
 - Player
-- main_update_playlist.dart
+- main_local_file.dart
 - cache_downloader.dart
 - MainActivity
 - indexed_song_list.dart
@@ -38,10 +38,10 @@
 - ports.dart
 - main_record.dart
 - PlayingControls.dart
-- ImageDownloader.kt
+- Action
 - ios/Classes/Music.swift
 - example/lib/main.dart
-- library_navigation_test.dart
+- ui_test.dart
 - song_widgets.dart
 - assets_playback_test.dart
 - StopWhenCall
@@ -54,7 +54,7 @@
 - models.dart
 - Pocket Music
 - AssetsAudioPlayer
-- main_loop.dart
+- AssetsAudioPlayer.swift
 - PositionSeekWidget.dart
 - PlayerImplem
 - CHANGELOG.md
@@ -64,7 +64,7 @@
 - PlayerFinder
 - StatelessWidget
 - Pocket Music
-- package:assets_audio_player/assets_audio_player.dart
+- main_multiples.dart
 - old_main.dart
 - player_builders_ext.dart
 - now_playing.dart
@@ -72,7 +72,7 @@
 - SlowMoPlayerItem
 - main_streams.dart
 - assets_audio_player plugin (3.1.1)
-- AssetsAudioPlayer.swift
+- main_cache.dart
 - main_insert.dart
 - song_search.dart
 - main_audio_widget.dart
@@ -86,8 +86,8 @@
 - main_group.dart
 - AssetAudioPlayerThrowable
 - MediaButtonsReceiver
-- main_local_file.dart
-- MusicController
+- package:assets_audio_player/assets_audio_player.dart
+- dart:async
 - CMTime
 - .url
 - main_update_livestream.dart
@@ -98,7 +98,7 @@
 - MediaControlRouterTest
 - PlaybackServiceLifecycleTest
 - assets_audio_player_example
-- Map
+- Callback
 - AudioMetas.kt
 - CustomMediaButtonReceiver.kt
 - NotificationActionReceiver.kt
@@ -109,13 +109,13 @@
 - Type
 - AudioFocusStrategy
 - gradlew
-- ForwardRewindSelector.dart
+- List
 - AssetsAudioPlayerPlugin
 - applifecycle.dart
 - PlaybackServiceLifecycle
 - generated_plugin_registrant.dart
 - PlaybackStateCompat
-- StateStore
+- @immutable
 - example/MainActivity.kt
 - Audio
 - deployWeb.sh
@@ -136,12 +136,8 @@
 - NotificationSettings?
 - Player
 - String?
-- ui_test.dart
 - cache.dart
-- Callback
 - Pocket Music — guide for AI sessions
-- json_state_store.dart
-- AssetsPlayback
 - PlaySpeedSelector.dart
 - _groups
 - _PocketMarkPainter
@@ -176,7 +172,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (148 total, 31 thin omitted)
+## Communities (144 total, 31 thin omitted)
 
 ### Community 0 - "src/assets_audio_player.dart"
 Cohesion: 0.01
@@ -187,8 +183,8 @@ Cohesion: 0.02
 Nodes (83): _activeUpNext, activeUpNextSong, addSongsToPlaylist, addToPlaylist, addToQueue, addToUpNext, albums, artists (+75 more)
 
 ### Community 2 - "Player"
-Cohesion: 0.05
-Nodes (27): HeadsetStrategy, none, pauseOnUnplug, pauseOnUnplugPlayOnPlug, Action, NEXT, PAUSE, PLAY (+19 more)
+Cohesion: 0.06
+Nodes (19): HeadsetStrategy, none, pauseOnUnplug, pauseOnUnplugPlayOnPlug, PlaybackPositionTicker, ForwardHandler, AudioFocusStrategy, AudioMetas (+11 more)
 
 ### Community 3 - "playable.dart"
 Cohesion: 0.04
@@ -210,17 +206,17 @@ Nodes (39): ../assets_audio_player.dart, AssetsAudioPlayerError, AssetsAudioPlay
 Cohesion: 0.15
 Nodes (9): AudioFocusStrategy, Bool, Float64, AudioMetas, NotificationSettings, Player, .currentTimeMs, .playing (+1 more)
 
-### Community 8 - "main_update_playlist.dart"
-Cohesion: 0.13
-Nodes (14): build, createState, dio, downloadFileTo, downloadingProgress, _downloadInParallel, initState, main (+6 more)
+### Community 8 - "main_local_file.dart"
+Cohesion: 0.05
+Nodes (40): _directory, _file, JsonStateStore, read, write, StateStore, MemoryStore, dart:convert (+32 more)
 
 ### Community 9 - "cache_downloader.dart"
 Cohesion: 0.13
 Nodes (14): CacheDownloader, CacheDownloadInfos, CacheDownloadListener, completer, _dispose, downloadAndSave, downloadInfosListener, _DownloadWaiter (+6 more)
 
 ### Community 10 - "MainActivity"
-Cohesion: 0.08
-Nodes (21): Activity, Context, FlutterActivity, FlutterEngine, Intent, MethodChannel, MainActivity, Uri (+13 more)
+Cohesion: 0.06
+Nodes (32): Activity, ImageDownloader, CustomTarget, CustomTarget, CustomTarget, Bitmap, Context, Context (+24 more)
 
 ### Community 11 - "indexed_song_list.dart"
 Cohesion: 0.05
@@ -231,16 +227,16 @@ Cohesion: 0.06
 Nodes (33): Hide, AudioMetas, NotificationSettings, Serializable, NotificationAction, Show, AndroidResDrawable, audioId (+25 more)
 
 ### Community 13 - "playing.dart"
-Cohesion: 0.06
-Nodes (33): @immutable, LocalPlaylist, Song, Audio get, NotificationSettings, MetasImage, assetAudioPath, audio (+25 more)
+Cohesion: 0.08
+Nodes (23): Audio get, assetAudioPath, audio, audios, current, currentIndex, currentPosition, duration (+15 more)
 
 ### Community 14 - "music_controller_test.dart"
 Cohesion: 0.06
 Nodes (33): active, changes, controller, denied, dispose, emitZeroOnOpen, events, fail (+25 more)
 
 ### Community 15 - "PocketMusicLibrary"
-Cohesion: 0.06
-Nodes (32): AppDelegate, PocketMusicLibrary, .musicDirectory, Any, Bool, FlutterBinaryMessenger, FlutterMethodChannel, FlutterResult (+24 more)
+Cohesion: 0.05
+Nodes (36): AppDelegate, PocketMusicLibrary, .musicDirectory, Any, Bool, FlutterBinaryMessenger, FlutterMethodChannel, FlutterResult (+28 more)
 
 ### Community 16 - "Music"
 Cohesion: 0.10
@@ -252,15 +248,15 @@ Nodes (30): build, builder, builderType, createState, current, currentPosition, 
 
 ### Community 18 - "library_screen.dart"
 Cohesion: 0.08
-Nodes (25): build, c, category, CollectionPage, _CollectionPageState, controller, createState, destination (+17 more)
+Nodes (26): build, c, category, CollectionPage, _CollectionPageState, controller, createState, destination (+18 more)
 
 ### Community 19 - "NotificationService"
 Cohesion: 0.22
 Nodes (4): Bitmap, Context, NotificationAction, NotificationService
 
 ### Community 20 - "ports.dart"
-Cohesion: 0.08
-Nodes (23): bindRemoteControls, changes, completed, dispose, duration, error, failedCount, importFiles (+15 more)
+Cohesion: 0.07
+Nodes (28): AssetsPlayback, bindRemoteControls, changes, completed, dispose, duration, error, failedCount (+20 more)
 
 ### Community 21 - "main_record.dart"
 Cohesion: 0.08
@@ -270,25 +266,25 @@ Nodes (25): build, _buildText, createState, _current, _currentStatus, _init, ini
 Cohesion: 0.14
 Nodes (12): ../asset_audio_player_icons.dart, build, isPlaying, isPlaylist, _loopIcon, loopMode, PlayingControls, build (+4 more)
 
-### Community 23 - "ImageDownloader.kt"
-Cohesion: 0.17
-Nodes (11): ImageDownloader, CustomTarget, CustomTarget, CustomTarget, Bitmap, Context, PartialImportException, CustomTarget (+3 more)
+### Community 23 - "Action"
+Cohesion: 0.22
+Nodes (8): Action, NEXT, PAUSE, PLAY, PREVIOUS, STOP, TOGGLE, MediaControlRouter
 
 ### Community 24 - "ios/Classes/Music.swift"
 Cohesion: 0.13
 Nodes (10): AssetAudioPlayerError, fetchAudioMetas(), Notification, NSDictionary, AssetAudioPlayerError, AudioFocusStrategy, fetchAudioMetas(), NetworkError (+2 more)
 
 ### Community 25 - "example/lib/main.dart"
-Cohesion: 0.06
-Nodes (31): _assetsAudioPlayer, audios, build, _assetsAudioPlayer, audios, build, createState, dispose (+23 more)
+Cohesion: 0.09
+Nodes (21): _assetsAudioPlayer, audios, build, _assetsAudioPlayer, audios, build, createState, dispose (+13 more)
 
-### Community 26 - "library_navigation_test.dart"
-Cohesion: 0.14
-Nodes (13): controller, inResults, largeLibrary, library, main, openLibrary, main, core/music_controller_test.dart (+5 more)
+### Community 26 - "ui_test.dart"
+Cohesion: 0.08
+Nodes (25): MusicController, controller, inResults, largeLibrary, library, main, openLibrary, main (+17 more)
 
 ### Community 27 - "song_widgets.dart"
 Cohesion: 0.06
-Nodes (32): added, before, build, choosePlaylist, collection, color, controller, count (+24 more)
+Nodes (34): added, before, build, choosePlaylist, collection, color, controller, count (+26 more)
 
 ### Community 28 - "assets_playback_test.dart"
 Cohesion: 0.11
@@ -303,8 +299,8 @@ Cohesion: 0.10
 Nodes (20): bindRemoteControls, changes, dispose, _disposed, _emit, _events, open, _openingError (+12 more)
 
 ### Community 31 - "StatefulWidget"
-Cohesion: 0.10
-Nodes (20): MyApp, build, createState, downloadedFilePath, downloadingProgress, _init, initState, main (+12 more)
+Cohesion: 0.11
+Nodes (19): MyApp, build, createState, downloadedFilePath, downloadingProgress, _init, initState, main (+11 more)
 
 ### Community 32 - "String"
 Cohesion: 0.15
@@ -334,9 +330,9 @@ Nodes (9): Credits and license, Install or update Android, Install or update iPh
 Cohesion: 0.20
 Nodes (5): AssetsAudioPlayer, FlutterPlugin, MethodChannel, Player, MethodCall
 
-### Community 39 - "main_loop.dart"
-Cohesion: 0.25
-Nodes (7): _assetsAudioPlayer, build, createState, initState, main, MyApp, _MyAppState
+### Community 39 - "AssetsAudioPlayer.swift"
+Cohesion: 0.20
+Nodes (8): _assetsAudioPlayer, build, createState, initState, main, MyApp, _MyAppState, AssetAudioPlayerBuilder
 
 ### Community 40 - "PositionSeekWidget.dart"
 Cohesion: 0.12
@@ -374,17 +370,17 @@ Nodes (11): _SearchPanel, _Shelf, _TopResult, CoverArt, _PlaylistChoice, PocketM
 Cohesion: 0.40
 Nodes (4): Local development, Pocket Music, Privacy, Verification limits
 
-### Community 49 - "package:assets_audio_player/assets_audio_player.dart"
-Cohesion: 0.10
-Nodes (19): _assetsAudioPlayer, audios, build, createState, dispose, find, initState, main (+11 more)
+### Community 49 - "main_multiples.dart"
+Cohesion: 0.15
+Nodes (13): _assetsAudioPlayer, audios, build, createState, dispose, find, initState, main (+5 more)
 
 ### Community 50 - "old_main.dart"
-Cohesion: 0.13
-Nodes (14): _assetsAudioPlayer, audios, build, createState, dispose, durationToString, initState, loopModeText (+6 more)
+Cohesion: 0.14
+Nodes (13): _assetsAudioPlayer, audios, build, createState, dispose, durationToString, initState, loopModeText (+5 more)
 
 ### Community 51 - "player_builders_ext.dart"
-Cohesion: 0.14
-Nodes (13): AssetAudioPlayerBuilder, AssetAudioPlayerGroupBuilder, builderCurrent, builderCurrentPosition, builderForwardRewindSpeed, builderIsBuffering, builderIsPlaying, builderLoopMode (+5 more)
+Cohesion: 0.15
+Nodes (12): AssetAudioPlayerGroupBuilder, builderCurrent, builderCurrentPosition, builderForwardRewindSpeed, builderIsBuffering, builderIsPlaying, builderLoopMode, builderPlayerState (+4 more)
 
 ### Community 52 - "now_playing.dart"
 Cohesion: 0.06
@@ -406,9 +402,9 @@ Nodes (12): _assetsAudioPlayer, audios, build, createState, dispose, find, initS
 Cohesion: 0.33
 Nodes (7): Publish package step (root), Publish web step (assets_audio_player_web), Publish workflow (push to master), path_provider_android/foundation dependency overrides, pocket_music package (0.1.2+3), assets_audio_player plugin (3.1.1), AssetsAudioPlayerPlugin
 
-### Community 57 - "AssetsAudioPlayer.swift"
-Cohesion: 0.11
-Nodes (15): Cocoa, build, createState, downloadingProgress, initState, main, mp3Url, MyApp (+7 more)
+### Community 57 - "main_cache.dart"
+Cohesion: 0.17
+Nodes (11): build, createState, downloadingProgress, initState, main, mp3Url, MyApp, MyHomePage (+3 more)
 
 ### Community 58 - "main_insert.dart"
 Cohesion: 0.17
@@ -435,12 +431,12 @@ Cohesion: 0.15
 Nodes (12): _channel, importFiles, isLocalMediaPath, openSettings, PlatformLibrary, scan, _songs, uri (+4 more)
 
 ### Community 65 - "package:flutter/material.dart"
-Cohesion: 0.11
-Nodes (16): controller, main, colors, copper, ink, musicTheme, muted, panel (+8 more)
+Cohesion: 0.20
+Nodes (9): colors, copper, ink, musicTheme, muted, panel, seconds, timeLabel (+1 more)
 
 ### Community 66 - "cache_manager.dart"
-Cohesion: 0.20
-Nodes (9): cache.dart, cache_downloader.dart, AssetsAudioPlayerCacheManager, _download, _downloadingElements, _fileExists, _instance, transform (+1 more)
+Cohesion: 0.12
+Nodes (14): cache.dart, cache_downloader.dart, AssetsAudioPlayerCacheManager, _download, _downloadingElements, _fileExists, _instance, transform (+6 more)
 
 ### Community 67 - "asset_audio_player_icons.dart"
 Cohesion: 0.20
@@ -458,13 +454,13 @@ Nodes (5): AssetAudioPlayerThrowable, Throwable, NetworkError, PlayerError, Unre
 Cohesion: 0.39
 Nodes (4): Context, Intent, MediaButtonsReceiver, MediaSessionCompat
 
-### Community 71 - "main_local_file.dart"
-Cohesion: 0.14
-Nodes (13): build, createState, dio, _downloadButton, downloadedFilePath, downloadFileTo, downloadingProgress, initState (+5 more)
+### Community 71 - "package:assets_audio_player/assets_audio_player.dart"
+Cohesion: 0.20
+Nodes (8): audio, imageUrl, MyAudio, name, build, volume, VolumeSelector, package:assets_audio_player/assets_audio_player.dart
 
-### Community 72 - "MusicController"
-Cohesion: 0.22
-Nodes (8): MusicController, build, controller, PocketMusicApp, ChangeNotifier, ../core/music_controller.dart, ui/library_screen.dart, ui/music_theme.dart
+### Community 72 - "dart:async"
+Cohesion: 0.13
+Nodes (13): controller, main, build, controller, PocketMusicApp, core/assets_playback.dart, core/json_state_store.dart, ../core/music_controller.dart (+5 more)
 
 ### Community 74 - ".url"
 Cohesion: 0.22
@@ -485,10 +481,6 @@ Nodes (7): AudioFocusStrategy, describeAudioFocusStrategy, describeHeadPhoneStra
 ### Community 78 - "NotificationManager"
 Cohesion: 0.33
 Nodes (3): AudioMetas, NotificationSettings, NotificationManager
-
-### Community 83 - "Map"
-Cohesion: 0.29
-Nodes (5): defaultHeaders, NetworkSettings, addIfNotNull, MapUtils, Map
 
 ### Community 84 - "AudioMetas.kt"
 Cohesion: 0.67
@@ -526,9 +518,9 @@ Nodes (3): AudioFocusStrategy, None, Request
 Cohesion: 0.60
 Nodes (3): gradlew script, die(), warn()
 
-### Community 94 - "ForwardRewindSelector.dart"
-Cohesion: 0.40
-Nodes (4): build, _button, ForwardRewindSelector, speed
+### Community 94 - "List"
+Cohesion: 0.15
+Nodes (11): build, _button, ForwardRewindSelector, speed, audios, build, _image, playing (+3 more)
 
 ### Community 95 - "AssetsAudioPlayerPlugin"
 Cohesion: 0.50
@@ -546,17 +538,13 @@ Nodes (3): registerPlugins, package:assets_audio_player_web/web/assets_audio_pla
 Cohesion: 0.29
 Nodes (3): NotificationPlaybackActions, NotificationPlaybackActionsTest, PlaybackStateCompat
 
-### Community 100 - "StateStore"
-Cohesion: 0.67
-Nodes (3): JsonStateStore, StateStore, MemoryStore
+### Community 100 - "@immutable"
+Cohesion: 0.22
+Nodes (9): @immutable, LocalPlaylist, Song, NotificationSettings, MetasImage, Playing, PlayingAudio, ReadingPlaylist (+1 more)
 
 ### Community 102 - "Audio"
 Cohesion: 0.67
 Nodes (3): Audio, Playable, Playlist
-
-### Community 134 - "ui_test.dart"
-Cohesion: 0.18
-Nodes (10): controller, gate, GatedStore, inResults, library, main, write, Completer (+2 more)
 
 ### Community 135 - "cache.dart"
 Cohesion: 0.20
@@ -565,14 +553,6 @@ Nodes (9): AssetsAudioPlayerCache, AudioKeyTransformer, CachePathProvider, defau
 ### Community 137 - "Pocket Music — guide for AI sessions"
 Cohesion: 0.25
 Nodes (6): Agent guide, Build, test, install, Conventions, graphify, Map, Pocket Music — guide for AI sessions
-
-### Community 138 - "json_state_store.dart"
-Cohesion: 0.25
-Nodes (7): _directory, _file, read, write, dart:convert, Directory?, package:path_provider/path_provider.dart
-
-### Community 139 - "AssetsPlayback"
-Cohesion: 0.40
-Nodes (5): AssetsPlayback, PlaybackPort, RemotePlaybackPort, FakePlayback, ZeroOnOpen
 
 ### Community 140 - "PlaySpeedSelector.dart"
 Cohesion: 0.40
@@ -587,24 +567,24 @@ Cohesion: 0.67
 Nodes (3): _PocketMarkPainter, _RecordPainter, CustomPainter
 
 ## Knowledge Gaps
-- **1122 isolated node(s):** `NetworkError`, `UnreachableException`, `PlayerError`, `none`, `pauseOnUnplug` (+1117 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1375 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **1124 isolated node(s):** `NetworkError`, `UnreachableException`, `PlayerError`, `none`, `pauseOnUnplug` (+1119 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1377 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
 - **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `FlutterMacOS` connect `AssetsAudioPlayer.swift` to `ios/Classes/Music.swift`, `String`?**
-  _High betweenness centrality (0.096) - this node is a cross-community bridge._
-- **Why does `Player` connect `Player` to `String`, `Player`, `CMTime`, `Music`, `SlowMoPlayerItem`, `ios/Classes/Music.swift`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
+- **Why does `FlutterMacOS` connect `PocketMusicLibrary` to `ios/Classes/Music.swift`, `String`, `AssetsAudioPlayer.swift`?**
+  _High betweenness centrality (0.099) - this node is a cross-community bridge._
 - **Why does `NotificationService` connect `NotificationService` to `Player`, `PlaybackStateCompat`, `AudioMetas.kt`, `NotificationService.kt`, `NotificationUpdateGuard`?**
   _High betweenness centrality (0.056) - this node is a cross-community bridge._
+- **Why does `Player` connect `Player` to `String`, `Player`, `CMTime`, `Music`, `SlowMoPlayerItem`, `ios/Classes/Music.swift`?**
+  _High betweenness centrality (0.056) - this node is a cross-community bridge._
 - **What connects `NetworkError`, `UnreachableException`, `PlayerError` to the rest of the system?**
-  _1122 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _1124 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `src/assets_audio_player.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.011363636363636364 - nodes in this community are weakly interconnected._
 - **Should `music_controller.dart` be split into smaller, more focused modules?**
   _Cohesion score 0.023809523809523808 - nodes in this community are weakly interconnected._
 - **Should `Player` be split into smaller, more focused modules?**
-  _Cohesion score 0.051106639839034206 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.06440677966101695 - nodes in this community are weakly interconnected._
