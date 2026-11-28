@@ -10,11 +10,14 @@ The Flutter application is in [`app/`](app/). The repository also includes the m
 - Imports audio selected from the iPhone Files app into Pocket Music's private storage.
 - Browses songs, albums, and artists, with search, favorites, and playlists.
 - Adds many songs to a playlist in one pass, even while searching.
+- Adds a song to several playlists at once from its menu.
 - Plays, seeks, shuffles, repeats, and remembers the queue and playback state.
 - Keeps a separate **Up next** list: swipe a song right-to-left to play it before the normal queue.
 - Shows the current track, play/pause, next, shuffle, and queue in the compact player.
 - Keeps search visible while scrolling the Android library.
-- Searches within the current library or collection; playing a result keeps the full parent collection as the queue.
+- Searches every list through a floating results panel (top result, songs, artists, albums, playlists) without filtering the list underneath; playing a result keeps the full parent collection as the queue, and results keep swipe-to-Play-next and the song menu.
+- Swipe the compact player left for the next song, right for the previous one.
+- Tapping the playback notification opens the app.
 - Jumps through songs with a right-edge `#` / A–Z index and a large letter preview while dragging.
 - Accepts Android media play/pause, next, and previous commands from the lock screen and compatible Bluetooth accessories.
 - Allows Android music to play alongside audio from other apps.

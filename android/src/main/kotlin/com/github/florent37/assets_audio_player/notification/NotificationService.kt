@@ -152,6 +152,20 @@ class NotificationService : Service() {
         return START_NOT_STICKY
     }
 
+    /**
+     * Tapping the notification body opens the app directly. Android 12+ blocks
+     * activities started from a broadcast receiver behind a notification tap
+     * (the "trampoline" restriction), so this must be an activity intent.
+     */
+    private fun createContentIntent(playerId: String, audioMetas: AudioMetas): PendingIntent? {
+        val launch = packageManager.getLaunchIntentForPackage(packageName) ?: return null
+        launch.setAction(NotificationAction.ACTION_SELECT)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
+                .putExtra(EXTRA_PLAYER_ID, playerId)
+                .putExtra(TRACK_ID, audioMetas.trackID)
+        return PendingIntent.getActivity(this, 0, launch, FLAG_IMMUTABLE or FLAG_UPDATE_CURRENT)
+    }
+
     private fun createReturnIntent(forAction: String, forPlayer: String, audioMetas: AudioMetas): Intent {
         return Intent(this, NotificationActionReceiver::class.java)
                 .setAction(forAction)
@@ -186,8 +200,15 @@ class NotificationService : Service() {
         }
     }
 
+    /**
+     * Status bar icons must be a white silhouette; a full-colour launcher icon
+     * renders as a solid square. Apps provide `drawable/ic_stat_pocket_music`.
+     */
     private fun getSmallIcon(context: Context): Int {
-        return context.applicationInfo.icon.takeIf { it != 0 } ?: android.R.drawable.ic_media_play
+        val statusIcon = context.resources.getIdentifier("ic_stat_pocket_music", "drawable", context.packageName)
+        return statusIcon.takeIf { it != 0 }
+                ?: context.applicationInfo.icon.takeIf { it != 0 }
+                ?: android.R.drawable.ic_media_play
     }
     
     private fun getPlayIcon(context: Context, resourceName: String?): Int {
@@ -254,6 +275,10 @@ class NotificationService : Service() {
                 durationMs = action.durationMs,
                 artwork = bitmap
         )
+
+        val contentIntent = createContentIntent(action.playerId, action.audioMetas)
+        // Lock screen, Bluetooth and system media surfaces open the app the same way.
+        contentIntent?.let { mediaSession.setSessionActivity(it) }
 
         val toggleIntent = createReturnIntent(forAction = NotificationAction.ACTION_TOGGLE, forPlayer = action.playerId, audioMetas = action.audioMetas)
                 .putExtra(EXTRA_NOTIFICATION_ACTION, action.copyWith(
@@ -382,8 +407,7 @@ class NotificationService : Service() {
                         it.setSubText(action.audioMetas.album)
                     }
                 }
-                .setContentIntent(PendingIntent.getBroadcast(this, 0,
-                        createReturnIntent(forAction = NotificationAction.ACTION_SELECT, forPlayer = action.playerId, audioMetas = action.audioMetas), FLAG_IMMUTABLE or PendingIntent.FLAG_CANCEL_CURRENT))
+                .setContentIntent(contentIntent)
                 .also {
                     if (bitmap != null) {
                         it.setLargeIcon(bitmap)

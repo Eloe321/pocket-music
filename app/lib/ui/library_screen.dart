@@ -7,6 +7,7 @@ import 'song_widgets.dart';
 import 'now_playing.dart';
 import 'playlist_song_picker.dart';
 import 'indexed_song_list.dart';
+import 'song_search.dart';
 
 class LibraryScreen extends StatefulWidget {
   const LibraryScreen({super.key, required this.controller});
@@ -19,7 +20,6 @@ class _LibraryScreenState extends State<LibraryScreen>
     with WidgetsBindingObserver {
   int destination = 0;
   int category = 0;
-  final search = TextEditingController();
   List<Song> _sourceSongs = [], _orderedSongs = [];
   MusicController get c => widget.controller;
   @override
@@ -31,7 +31,6 @@ class _LibraryScreenState extends State<LibraryScreen>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    search.dispose();
     super.dispose();
   }
 
@@ -60,22 +59,12 @@ class _LibraryScreenState extends State<LibraryScreen>
       final parent = destination == 1
           ? _orderedSongs.where((song) => favorites.contains(song.id)).toList()
           : _orderedSongs;
-      final query = c.searchQuery.trim().toLowerCase();
-      final visible = query.isEmpty
-          ? parent
-          : parent
-                .where(
-                  (song) => '${song.title} ${song.artist} ${song.album}'
-                      .toLowerCase()
-                      .contains(query),
-                )
-                .toList();
       return Scaffold(
         appBar: AppBar(
           title: const Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.album_rounded, color: copper),
+              PocketMark(size: 28),
               SizedBox(width: 10),
               Flexible(
                 child: FittedBox(
@@ -148,34 +137,36 @@ class _LibraryScreenState extends State<LibraryScreen>
                   ),
                 ],
               ),
-            if (destination != 2)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 10),
-                child: TextField(
-                  key: const Key('library-search'),
-                  controller: search,
-                  onChanged: c.setSearchQuery,
-                  decoration: InputDecoration(
-                    hintText: 'Search songs, artists, albums',
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: search.text.isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: 'Clear search',
-                            icon: const Icon(Icons.close_rounded),
-                            onPressed: () {
-                              search.clear();
-                              c.setSearchQuery('');
-                            },
-                          ),
-                  ),
-                ),
-              ),
             Expanded(
-              child: RefreshIndicator(
-                onRefresh: () => c.scan(requestPermission: false),
-                child: _libraryBody(context, visible, parent),
-              ),
+              child: destination == 2
+                  ? RefreshIndicator(
+                      onRefresh: () => c.scan(requestPermission: false),
+                      child: _libraryBody(context, parent),
+                    )
+                  : SearchArea(
+                      fieldKey: const Key('library-search'),
+                      hintText: destination == 1
+                          ? 'Search your favorites'
+                          : 'Search songs, artists, albums',
+                      results: (context, query) => destination == 1
+                          ? songResults(
+                              context,
+                              controller: c,
+                              pool: parent,
+                              collection: parent,
+                              query: query,
+                            )
+                          : libraryResults(
+                              context,
+                              controller: c,
+                              pool: _orderedSongs,
+                              query: query,
+                            ),
+                      child: RefreshIndicator(
+                        onRefresh: () => c.scan(requestPermission: false),
+                        child: _libraryBody(context, parent),
+                      ),
+                    ),
             ),
           ],
         ),
@@ -214,11 +205,7 @@ class _LibraryScreenState extends State<LibraryScreen>
     },
   );
 
-  Widget _libraryBody(
-    BuildContext context,
-    List<Song> visible,
-    List<Song> parent,
-  ) {
+  Widget _libraryBody(BuildContext context, List<Song> parent) {
     final header = <Widget>[
       Padding(
         padding: const EdgeInsets.fromLTRB(24, 18, 24, 20),
@@ -287,30 +274,22 @@ class _LibraryScreenState extends State<LibraryScreen>
         ..._playlists(context)
       else if (c.songs.isEmpty)
         _emptyLibrary(context)
-      else if (visible.isEmpty)
+      else if (parent.isEmpty)
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 48),
           child: Column(
             children: [
-              Icon(
-                destination == 1 ? Icons.favorite_border : Icons.search_off,
-                color: muted,
-                size: 42,
-              ),
+              const Icon(Icons.favorite_border, color: muted, size: 42),
               const SizedBox(height: 16),
               Text(
-                c.searchQuery.isNotEmpty
-                    ? 'No songs match your search.'
-                    : 'Keep your favorites close.',
+                'Keep your favorites close.',
                 style: Theme.of(context).textTheme.titleLarge,
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
-              Text(
-                c.searchQuery.isNotEmpty
-                    ? 'Try a song title, artist, or album.'
-                    : 'Open a song’s menu and add it to favorites.',
-                style: const TextStyle(color: muted),
+              const Text(
+                'Open a song’s menu and add it to favorites.',
+                style: TextStyle(color: muted),
                 textAlign: TextAlign.center,
               ),
             ],
@@ -337,19 +316,19 @@ class _LibraryScreenState extends State<LibraryScreen>
         if (destination == 1 || category == 0) ...[
           _playActions(parent),
         ] else
-          ..._groups(context, visible),
+          ..._groups(context),
       ],
     ];
     if (destination != 2 &&
-        visible.isNotEmpty &&
+        parent.isNotEmpty &&
         (destination == 1 || category == 0)) {
       return IndexedSongList(
         key: ValueKey('songs-$destination'),
         scrollKey: const Key('library-song-scroll'),
         controller: c,
-        songs: visible,
+        songs: parent,
         collection: parent,
-        showAlphabet: destination == 0 && c.searchQuery.trim().isEmpty,
+        showAlphabet: destination == 0,
         header: Column(children: header),
       );
     }
@@ -445,10 +424,7 @@ class _LibraryScreenState extends State<LibraryScreen>
     ),
   );
 
-  List<Widget> _groups(BuildContext context, List<Song> songs) {
-    final visibleNames = songs
-        .map((song) => category == 1 ? song.album : song.artist)
-        .toSet();
+  List<Widget> _groups(BuildContext context) {
     final groups = <String, List<Song>>{};
     for (final song in _orderedSongs) {
       groups
@@ -456,7 +432,6 @@ class _LibraryScreenState extends State<LibraryScreen>
           .add(song);
     }
     return groups.entries
-        .where((entry) => visibleNames.contains(entry.key))
         .map(
           (entry) => ListTile(
             contentPadding: const EdgeInsets.symmetric(
@@ -554,17 +529,9 @@ class CollectionPage extends StatefulWidget {
 }
 
 class _CollectionPageState extends State<CollectionPage> {
-  final search = TextEditingController();
-  String query = '';
   MusicController get controller => widget.controller;
   String get title => widget.title;
   String? get playlistId => widget.playlistId;
-
-  @override
-  void dispose() {
-    search.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
@@ -578,16 +545,9 @@ class _CollectionPageState extends State<CollectionPage> {
       final collection = playlistId == null
           ? c.songs.where((song) => collectionIds.contains(song.id)).toList()
           : c.songsForPlaylist(playlistId!);
-      final searchQuery = query.trim().toLowerCase();
-      final visible = searchQuery.isEmpty
-          ? collection
-          : collection
-                .where(
-                  (song) => '${song.title} ${song.artist} ${song.album}'
-                      .toLowerCase()
-                      .contains(searchQuery),
-                )
-                .toList();
+      final onRemove = list == null
+          ? null
+          : (Song song) => c.removeFromPlaylist(list.id, song.id);
       return Scaffold(
         appBar: AppBar(
           title: Text(list?.name ?? title),
@@ -641,117 +601,90 @@ class _CollectionPageState extends State<CollectionPage> {
               ),
           ],
         ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 10),
-              child: TextField(
-                key: const Key('collection-search'),
-                controller: search,
-                onChanged: (value) => setState(() => query = value),
-                decoration: InputDecoration(
-                  hintText: 'Search this collection',
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  suffixIcon: search.text.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: 'Clear search',
-                          icon: const Icon(Icons.close_rounded),
-                          onPressed: () {
-                            search.clear();
-                            setState(() => query = '');
-                          },
-                        ),
-                ),
-              ),
-            ),
-            Expanded(
-              child: IndexedSongList(
-                scrollKey: const Key('collection-song-scroll'),
-                controller: c,
-                songs: visible,
-                collection: collection,
-                onRemove: list == null
-                    ? null
-                    : (song) => c.removeFromPlaylist(list.id, song.id),
-                header: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(28),
-                      child: Column(
+        body: SearchArea(
+          fieldKey: const Key('collection-search'),
+          hintText: 'Search ${list?.name ?? title}',
+          results: (context, query) => songResults(
+            context,
+            controller: c,
+            pool: collection,
+            collection: collection,
+            query: query,
+            onRemove: onRemove,
+          ),
+          child: IndexedSongList(
+            scrollKey: const Key('collection-song-scroll'),
+            controller: c,
+            songs: collection,
+            collection: collection,
+            onRemove: onRemove,
+            header: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(28),
+                  child: Column(
+                    children: [
+                      CoverArt(song: collection.firstOrNull, size: 170),
+                      const SizedBox(height: 18),
+                      Text(
+                        '${collection.length} songs',
+                        style: const TextStyle(color: muted),
+                      ),
+                      const SizedBox(height: 18),
+                      Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 12,
                         children: [
-                          CoverArt(song: collection.firstOrNull, size: 170),
-                          const SizedBox(height: 18),
-                          Text(
-                            '${collection.length} songs',
-                            style: const TextStyle(color: muted),
+                          FilledButton.icon(
+                            onPressed: collection.isEmpty
+                                ? null
+                                : () => c.playQueue(collection),
+                            icon: const Icon(Icons.play_arrow_rounded),
+                            label: const Text('Play'),
                           ),
-                          const SizedBox(height: 18),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            spacing: 12,
-                            children: [
-                              FilledButton.icon(
-                                onPressed: collection.isEmpty
-                                    ? null
-                                    : () => c.playQueue(collection),
-                                icon: const Icon(Icons.play_arrow_rounded),
-                                label: const Text('Play'),
-                              ),
-                              OutlinedButton.icon(
-                                onPressed: collection.isEmpty
-                                    ? null
-                                    : () async {
-                                        if (!c.shuffleEnabled) {
-                                          await c.toggleShuffle();
-                                        }
-                                        await c.playQueue(collection);
-                                      },
-                                icon: const Icon(Icons.shuffle_rounded),
-                                label: const Text('Shuffle'),
-                              ),
-                              if (list != null)
-                                OutlinedButton.icon(
-                                  onPressed: () => Navigator.push(
-                                    context,
-                                    MaterialPageRoute<void>(
-                                      builder: (_) => PlaylistSongPicker(
-                                        controller: c,
-                                        playlistId: list.id,
-                                      ),
-                                    ),
+                          OutlinedButton.icon(
+                            onPressed: collection.isEmpty
+                                ? null
+                                : () async {
+                                    if (!c.shuffleEnabled) {
+                                      await c.toggleShuffle();
+                                    }
+                                    await c.playQueue(collection);
+                                  },
+                            icon: const Icon(Icons.shuffle_rounded),
+                            label: const Text('Shuffle'),
+                          ),
+                          if (list != null)
+                            OutlinedButton.icon(
+                              onPressed: () => Navigator.push(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder: (_) => PlaylistSongPicker(
+                                    controller: c,
+                                    playlistId: list.id,
                                   ),
-                                  icon: const Icon(Icons.add_rounded),
-                                  label: const Text('Add songs'),
                                 ),
-                            ],
-                          ),
+                              ),
+                              icon: const Icon(Icons.add_rounded),
+                              label: const Text('Add songs'),
+                            ),
                         ],
                       ),
-                    ),
-                    if (collection.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          'Use Add songs to build this playlist.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: muted),
-                        ),
-                      ),
-                    if (collection.isNotEmpty && visible.isEmpty)
-                      const Padding(
-                        padding: EdgeInsets.all(24),
-                        child: Text(
-                          'No songs match your search.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(color: muted),
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
+                if (collection.isEmpty)
+                  const Padding(
+                    padding: EdgeInsets.all(24),
+                    child: Text(
+                      'Use Add songs to build this playlist.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(color: muted),
+                    ),
+                  ),
+              ],
             ),
-          ],
+          ),
         ),
         bottomNavigationBar: SafeArea(
           top: false,

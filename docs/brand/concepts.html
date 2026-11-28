@@ -1,0 +1,83 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Pocket Music icon concepts</title>
+<style>
+  :root { --ink:#101B2D; --panel:#1D2B42; --copper:#EDAA7D; --muted:#9DAFC6; --paper:#F2F5F9; --font: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  html, body { margin:0; background:var(--ink); color:var(--paper); font-family:var(--font); overflow-x:clip; }
+  main { max-width:1180px; margin:0 auto; padding:28px 32px; display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; }
+  section { background:var(--panel); border-radius:22px; padding:22px; }
+  h2 { margin:0 0 4px; font-size:20px; } p { margin:0 0 16px; color:var(--muted); font-size:14px; line-height:1.45; }
+  .row { display:flex; align-items:end; gap:14px; margin-top:14px; }
+  .tile { background:var(--ink); border-radius:22.5%; display:grid; place-items:center; }
+  .tile svg { width:100%; height:100%; }
+  .mono { background:var(--paper); border-radius:22.5%; }
+  .round { border-radius:50%; }
+  .sm { color:var(--muted); font-size:12px; }
+</style>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <!-- B: the p is a stem-down note -->
+    <g id="pnote">
+      <ellipse cx="134" cy="92" rx="64" ry="46" transform="rotate(-22 134 92)"/>
+      <rect x="70" y="88" width="30" height="134" rx="15"/>
+    </g>
+    <mask id="pnote-cut"><rect width="256" height="256" fill="#fff"/><ellipse cx="136" cy="91" rx="23" ry="14" transform="rotate(-22 136 91)" fill="#000"/></mask>
+    <!-- A: a note tucked in a pocket like a pen -->
+    <g id="pocketnote">
+      <rect x="140" y="26" width="22" height="104"/>
+      <path d="M162 26c3 24 42 32 42 64c0 9-3 16-7 21c1-24-20-36-35-45z"/>
+      <path d="M50 104H206V180Q206 191 196 195L138 220Q128 224 118 220L60 195Q50 191 50 180Z"/>
+    </g>
+    <mask id="pocketnote-cut"><rect width="256" height="256" fill="#fff"/><rect x="36" y="96" width="184" height="8" fill="#000"/><rect x="50" y="122" width="156" height="9" fill="#000"/></mask>
+    <!-- C: a record slipped into a pocket -->
+    <g id="pocketrecord">
+      <circle cx="128" cy="92" r="66"/>
+      <path d="M44 118H212V184Q212 195 202 199L138 224Q128 228 118 224L54 199Q44 195 44 184Z"/>
+    </g>
+    <mask id="pocketrecord-cut"><rect width="256" height="256" fill="#fff"/>
+      <circle cx="128" cy="92" r="52" fill="#000"/><circle cx="128" cy="92" r="22" fill="#fff"/><circle cx="128" cy="92" r="6" fill="#000"/>
+      <rect x="30" y="108" width="196" height="10" fill="#000"/>
+    </mask>
+  </defs>
+</svg>
+<main>
+  <section>
+    <h2>1. The p is a note</h2>
+    <p>Pocket's p, drawn as a stem-down note: tilted head, stem falling left. One glyph, two readings.</p>
+    <div class="tile" style="width:220px;height:220px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#EDAA7D" transform="translate(116 132) scale(.78) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+    <div class="row">
+      <div class="tile" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#EDAA7D" transform="translate(116 132) scale(.78) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+      <div class="tile" style="width:32px;height:32px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#EDAA7D" transform="translate(116 132) scale(.78) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+      <div class="tile" style="width:16px;height:16px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#EDAA7D" transform="translate(116 132) scale(.78) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+      <div class="mono" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#101B2D" transform="translate(116 132) scale(.78) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+      <div class="tile round" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pnote-cut)" fill="#EDAA7D" transform="translate(116 132) scale(.7) translate(-134 -128)"><use href="#pnote"/></g></svg></div>
+    </div>
+    <p class="sm" style="margin-top:12px">64 / 32 / 16 px, one colour, round mask</p>
+  </section>
+  <section>
+    <h2>2. Tucked in a pocket</h2>
+    <p>A note carried like a pen in a back pocket: the pocket says yours, the flag says music.</p>
+    <div class="tile" style="width:220px;height:220px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+    <div class="row">
+      <div class="tile" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+      <div class="tile" style="width:32px;height:32px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+      <div class="tile" style="width:16px;height:16px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+      <div class="mono" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#101B2D" transform="translate(128 128) scale(.8) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+      <div class="tile round" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketnote-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.72) translate(-128 -124)"><use href="#pocketnote"/></g></svg></div>
+    </div>
+    <p class="sm" style="margin-top:12px">64 / 32 / 16 px, one colour, round mask</p>
+  </section>
+  <section>
+    <h2>3. A record, pocketed</h2>
+    <p>Keeps today's record, now slipped into a pocket. Closest to the current look and the in-app cover art.</p>
+    <div class="tile" style="width:220px;height:220px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+    <div class="row">
+      <div class="tile" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+      <div class="tile" style="width:32px;height:32px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+      <div class="tile" style="width:16px;height:16px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.8) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+      <div class="mono" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#101B2D" transform="translate(128 128) scale(.8) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+      <div class="tile round" style="width:64px;height:64px"><svg viewBox="0 0 256 256"><g mask="url(#pocketrecord-cut)" fill="#EDAA7D" transform="translate(128 128) scale(.72) translate(-128 -128)"><use href="#pocketrecord"/></g></svg></div>
+    </div>
+    <p class="sm" style="margin-top:12px">64 / 32 / 16 px, one colour, round mask</p>
+  </section>
+</main>

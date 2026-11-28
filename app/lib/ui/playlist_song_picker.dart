@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../core/music_controller.dart';
 import 'music_theme.dart';
+import 'song_search.dart';
 import 'song_widgets.dart';
 
 class PlaylistSongPicker extends StatefulWidget {
@@ -17,15 +18,28 @@ class PlaylistSongPicker extends StatefulWidget {
 }
 
 class _PlaylistSongPickerState extends State<PlaylistSongPicker> {
-  final search = TextEditingController();
   final selected = <String>{};
-  String query = '';
   bool saving = false;
 
-  @override
-  void dispose() {
-    search.dispose();
-    super.dispose();
+  Widget _choice(Song song, Set<String> existing) {
+    final alreadyAdded = existing.contains(song.id);
+    return CheckboxListTile(
+      key: Key('playlist-select-${song.id}'),
+      value: alreadyAdded || selected.contains(song.id),
+      onChanged: alreadyAdded
+          ? null
+          : (_) => setState(() {
+              if (!selected.add(song.id)) selected.remove(song.id);
+            }),
+      secondary: CoverArt(song: song, size: 44),
+      title: Text(song.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+      subtitle: Text(
+        alreadyAdded ? 'Already in playlist' : song.artist,
+        maxLines: 1,
+        overflow: TextOverflow.ellipsis,
+      ),
+      controlAffinity: ListTileControlAffinity.trailing,
+    );
   }
 
   @override
@@ -37,13 +51,7 @@ class _PlaylistSongPickerState extends State<PlaylistSongPicker> {
           .where((list) => list.id == widget.playlistId)
           .firstOrNull;
       final existing = playlist?.songIds.toSet() ?? <String>{};
-      final filtered = controller.songs.where((song) {
-        final needle = query.trim().toLowerCase();
-        return needle.isEmpty ||
-            song.title.toLowerCase().contains(needle) ||
-            song.artist.toLowerCase().contains(needle) ||
-            song.album.toLowerCase().contains(needle);
-      }).toList();
+      final songs = controller.songs;
       return Scaffold(
         appBar: AppBar(
           title: const Text('Add songs'),
@@ -70,75 +78,41 @@ class _PlaylistSongPickerState extends State<PlaylistSongPicker> {
             const SizedBox(width: 8),
           ],
         ),
-        body: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 8),
-              child: TextField(
-                key: const Key('playlist-song-search'),
-                controller: search,
-                onChanged: (value) => setState(() => query = value),
-                decoration: InputDecoration(
-                  hintText: 'Search songs, artists, albums',
-                  prefixIcon: const Icon(Icons.search_rounded),
-                  suffixIcon: query.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: 'Clear search',
-                          onPressed: () {
-                            search.clear();
-                            setState(() => query = '');
-                          },
-                          icon: const Icon(Icons.close_rounded),
-                        ),
+        body: SearchArea(
+          fieldKey: const Key('playlist-song-search'),
+          hintText: 'Search songs, artists, albums',
+          results: (context, query) {
+            final matches = searchSongs(songs, query);
+            if (matches.isEmpty) return noResults(context, query);
+            return [
+              SliverList.builder(
+                itemCount: matches.length,
+                itemBuilder: (context, index) =>
+                    _choice(matches[index], existing),
+              ),
+            ];
+          },
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    '${selected.length} selected of ${songs.length} songs',
+                    style: const TextStyle(color: muted),
+                  ),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: Text(
-                  '${selected.length} selected · ${controller.songs.length} songs',
-                  style: const TextStyle(color: muted),
+              Expanded(
+                child: ListView.builder(
+                  itemCount: songs.length,
+                  itemBuilder: (context, index) =>
+                      _choice(songs[index], existing),
                 ),
               ),
-            ),
-            Expanded(
-              child: filtered.isEmpty
-                  ? const Center(child: Text('No songs match your search.'))
-                  : ListView.builder(
-                      itemCount: filtered.length,
-                      itemBuilder: (context, index) {
-                        final song = filtered[index];
-                        final alreadyAdded = existing.contains(song.id);
-                        return CheckboxListTile(
-                          key: Key('playlist-select-${song.id}'),
-                          value: alreadyAdded || selected.contains(song.id),
-                          onChanged: alreadyAdded
-                              ? null
-                              : (_) => setState(() {
-                                  if (!selected.add(song.id)) {
-                                    selected.remove(song.id);
-                                  }
-                                }),
-                          secondary: CoverArt(song: song, size: 44),
-                          title: Text(
-                            song.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          subtitle: Text(
-                            alreadyAdded ? 'Already in playlist' : song.artist,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          controlAffinity: ListTileControlAffinity.trailing,
-                        );
-                      },
-                    ),
-            ),
-          ],
+            ],
+          ),
         ),
       );
     },

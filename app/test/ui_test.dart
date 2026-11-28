@@ -1,8 +1,24 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pocket_music/core/music_controller.dart';
 import 'package:pocket_music/player_app.dart';
 import 'core/music_controller_test.dart' as fixtures;
+
+/// Lets a test hold the disk write open, like a slow phone saving a big library.
+class GatedStore extends fixtures.MemoryStore {
+  Completer<void>? gate;
+  @override
+  Future<void> write(Map<String, dynamic> value) async {
+    await gate?.future;
+    await super.write(value);
+  }
+}
+
+Finder inResults(Finder finder) => find.descendant(
+  of: find.byKey(const Key('search-results')),
+  matching: finder,
+);
 
 void main() {
   late MusicController controller;
@@ -63,6 +79,9 @@ void main() {
       await tester.tap(find.text('Add to playlist'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Evening'));
+      await tester.pumpAndSettle();
+      expect(find.text('Add to playlists'), findsOneWidget);
+      await tester.tap(find.byKey(const Key('playlist-choice-done')));
       await tester.pumpAndSettle();
       expect(controller.playlists.single.songIds, ['a']);
       await tester.tap(find.byKey(const Key('nav-playlists')));
@@ -192,13 +211,110 @@ void main() {
     expect(find.text('Pocket Music'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('search filters the library by artist', (tester) async {
+  testWidgets('search overlays artist matches without filtering the list', (
+    tester,
+  ) async {
     await controller.initialize();
     await tester.pumpWidget(PocketMusicApp(controller: controller));
     await tester.enterText(find.byType(TextField).first, 'Artist b');
+    await tester.pumpAndSettle();
+    expect(inResults(find.byKey(const Key('song-b'))), findsOneWidget);
+    expect(inResults(find.byKey(const Key('song-a'))), findsNothing);
+    // The library underneath keeps every song.
+    expect(find.byKey(const Key('song-a')), findsOneWidget);
+  });
+  testWidgets('a song can be added to several playlists in one sheet', (
+    tester,
+  ) async {
+    await controller.initialize();
+    await controller.createPlaylist('Evening');
+    await controller.createPlaylist('Gym');
+    await tester.pumpWidget(PocketMusicApp(controller: controller));
+    await tester.tap(find.byTooltip('More options for Song a'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to playlist'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Evening'));
     await tester.pump();
-    expect(find.byKey(const Key('song-b')), findsOneWidget);
-    expect(find.byKey(const Key('song-a')), findsNothing);
+    await tester.tap(find.text('Gym'));
+    await tester.pump();
+    await tester.tap(find.text('Evening'));
+    await tester.pump();
+    await tester.tap(find.text('Evening'));
+    await tester.pumpAndSettle();
+    // Still open after three taps; nothing saved until it closes.
+    expect(find.text('Add to playlists'), findsOneWidget);
+    expect(controller.playlists.every((p) => p.songIds.isEmpty), isTrue);
+    await tester.tap(find.byKey(const Key('playlist-choice-done')));
+    await tester.pumpAndSettle();
+    expect(controller.playlists.map((p) => p.songIds), [
+      ['a'],
+      ['a'],
+    ]);
+    expect(find.text('Added to 2 playlists'), findsOneWidget);
+  });
+  testWidgets('swiping the mini player changes track both ways', (
+    tester,
+  ) async {
+    await controller.initialize();
+    await tester.pumpWidget(PocketMusicApp(controller: controller));
+    await tester.tap(find.byKey(const Key('song-a')));
+    await tester.pumpAndSettle();
+    final track = find.byKey(const Key('mini-player-track'));
+    await tester.drag(track, const Offset(-200, 0));
+    await tester.pumpAndSettle();
+    expect(controller.currentSong?.id, 'b');
+    await tester.drag(track, const Offset(200, 0));
+    await tester.pumpAndSettle();
+    expect(controller.currentSong?.id, 'a');
+    // A short nudge springs back without skipping.
+    await tester.drag(track, const Offset(-20, 0));
+    await tester.pumpAndSettle();
+    expect(controller.currentSong?.id, 'a');
+    expect(tester.getTopLeft(track).dx, lessThan(40));
+  });
+  testWidgets('a dropped queue row stays put while the save is still running', (
+    tester,
+  ) async {
+    final store = GatedStore();
+    controller = MusicController(
+      library: library..songs.add(fixtures.song('d')),
+      playback: fixtures.FakePlayback(),
+      store: store,
+    );
+    await controller.initialize();
+    await tester.pumpWidget(PocketMusicApp(controller: controller));
+    await tester.tap(find.byKey(const Key('song-a')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Show queue'));
+    await tester.pumpAndSettle();
+    final sheet = find.byType(BottomSheet);
+    double y(String title) => tester
+        .getTopLeft(find.descendant(of: sheet, matching: find.text(title)))
+        .dy;
+    expect(y('Song b'), lessThan(y('Song d')));
+    store.gate = Completer<void>();
+    // During playback a position save is often still running when you drop.
+    unawaited(controller.saveState());
+    final drag = await tester.startGesture(
+      tester.getCenter(find.byIcon(Icons.drag_handle_rounded).last),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    await drag.moveBy(const Offset(0, -20));
+    await tester.pump(const Duration(milliseconds: 500));
+    await drag.moveBy(const Offset(0, -220));
+    await tester.pump(const Duration(milliseconds: 400));
+    await drag.up();
+    for (var i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      // Song d must never jump back below Song b while the write is held.
+      if (i > 20) expect(y('Song d'), lessThan(y('Song b')));
+    }
+    store.gate!.complete();
+    await tester.pumpAndSettle();
+    expect(controller.queue.map((song) => song.id), ['a', 'd', 'b', 'c']);
+    expect(y('Song d'), lessThan(y('Song b')));
+    expect(tester.takeException(), isNull);
   });
   testWidgets('library search stays visible while browsing songs', (
     tester,
@@ -286,7 +402,7 @@ void main() {
       'Song b',
     );
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('playlist-select-b')));
+    await tester.tap(inResults(find.byKey(const Key('playlist-select-b'))));
     await tester.enterText(find.byKey(const Key('playlist-song-search')), '');
     await tester.pumpAndSettle();
     expect(find.text('Add 2 to playlist'), findsOneWidget);

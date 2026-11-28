@@ -20,6 +20,12 @@ void main() {
   });
   tearDown(() => controller.dispose());
 
+  // Search results float over the unfiltered list, so find rows inside them.
+  Finder inResults(Finder finder) => find.descendant(
+    of: find.byKey(const Key('search-results')),
+    matching: finder,
+  );
+
   Future<void> openLibrary(WidgetTester tester) async {
     await controller.initialize();
     await tester.pumpWidget(PocketMusicApp(controller: controller));
@@ -30,9 +36,10 @@ void main() {
   ) async {
     await openLibrary(tester);
     await tester.enterText(find.byKey(const Key('library-search')), 'Song b');
-    await tester.pump();
-    expect(find.byKey(const Key('song-a')), findsNothing);
-    await tester.tap(find.byKey(const Key('song-b')));
+    await tester.pumpAndSettle();
+    expect(inResults(find.byKey(const Key('song-a'))), findsNothing);
+    expect(find.byKey(const Key('song-a')), findsOneWidget);
+    await tester.tap(inResults(find.byKey(const Key('song-b'))));
     await tester.pumpAndSettle();
     expect(controller.queue.map((song) => song.id), ['a', 'b', 'c']);
     expect(controller.currentSong?.id, 'b');
@@ -41,18 +48,57 @@ void main() {
     expect(controller.currentSong?.id, 'c');
   });
 
-  for (final action in ['Play all', 'Shuffle']) {
-    testWidgets('$action from search uses the entire parent library', (
-      tester,
-    ) async {
-      await openLibrary(tester);
-      await tester.enterText(find.byKey(const Key('library-search')), 'Song b');
-      await tester.pump();
-      await tester.tap(find.text(action));
-      await tester.pumpAndSettle();
-      expect(controller.queue.map((song) => song.id), ['a', 'b', 'c']);
-    });
-  }
+  testWidgets('closing search returns to the untouched library', (
+    tester,
+  ) async {
+    await openLibrary(tester);
+    await tester.enterText(find.byKey(const Key('library-search')), 'Song b');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('search-results')), findsOneWidget);
+    await tester.tap(find.byTooltip('Close search'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('search-results')), findsNothing);
+    await tester.tap(find.text('Play all'));
+    await tester.pumpAndSettle();
+    expect(controller.queue.map((song) => song.id), ['a', 'b', 'c']);
+  });
+
+  testWidgets('Back closes the search overlay before leaving the page', (
+    tester,
+  ) async {
+    await openLibrary(tester);
+    await tester.tap(find.text('Albums'));
+    await tester.pump();
+    await tester.tap(find.text('Album'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('collection-search')), 'b');
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('search-results')), findsNothing);
+    expect(find.byKey(const Key('collection-search')), findsOneWidget);
+  });
+
+  testWidgets('result rows keep swipe to Play next and the song menu', (
+    tester,
+  ) async {
+    await openLibrary(tester);
+    await tester.tap(find.byKey(const Key('song-a')));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('library-search')), 'Song c');
+    await tester.pumpAndSettle();
+    await tester.drag(
+      inResults(find.byKey(const Key('song-c'))),
+      const Offset(-350, 0),
+    );
+    await tester.pumpAndSettle();
+    expect(controller.upNext.map((song) => song.id), ['c']);
+    await tester.tap(inResults(find.byTooltip('More options for Song c')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Add to favorites'));
+    await tester.pumpAndSettle();
+    expect(controller.favorites, {'c'});
+  });
 
   testWidgets('a searched favorite queues only the full favorites collection', (
     tester,
@@ -63,8 +109,8 @@ void main() {
     await tester.pumpWidget(PocketMusicApp(controller: controller));
     await tester.tap(find.byKey(const Key('nav-favorites')));
     await tester.enterText(find.byKey(const Key('library-search')), 'Song c');
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('song-c')));
+    await tester.pumpAndSettle();
+    await tester.tap(inResults(find.byKey(const Key('song-c'))));
     await tester.pumpAndSettle();
     expect(controller.queue.map((song) => song.id), ['a', 'c']);
     expect(controller.currentSong?.id, 'c');
@@ -87,9 +133,9 @@ void main() {
       find.byKey(const Key('collection-search')),
       'Song c',
     );
-    await tester.pump();
-    expect(find.byKey(const Key('song-a')), findsNothing);
-    await tester.tap(find.byKey(const Key('song-c')));
+    await tester.pumpAndSettle();
+    expect(inResults(find.byKey(const Key('song-a'))), findsNothing);
+    await tester.tap(inResults(find.byKey(const Key('song-c'))));
     await tester.pumpAndSettle();
     expect(controller.queue.map((song) => song.id), ['a', 'c']);
     expect(controller.currentSong?.id, 'c');
@@ -99,18 +145,22 @@ void main() {
     tester,
   ) async {
     await openLibrary(tester);
-    await tester.enterText(find.byKey(const Key('library-search')), 'Song b');
-    await tester.pump();
-    await tester.tap(find.text('Albums'));
-    await tester.pump();
-    await tester.tap(find.text('Album'));
+    await tester.enterText(find.byKey(const Key('library-search')), 'Album');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      inResults(find.text('Album')),
+      200,
+      scrollable: inResults(find.byType(Scrollable)).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(inResults(find.text('Album')).first);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('collection-search')),
       'Song b',
     );
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('song-b')));
+    await tester.pumpAndSettle();
+    await tester.tap(inResults(find.byKey(const Key('song-b'))));
     await tester.pumpAndSettle();
     expect(controller.queue.map((song) => song.id), ['a', 'b', 'c']);
   });
@@ -156,18 +206,18 @@ void main() {
         ),
     ];
     await openLibrary(tester);
-    await tester.enterText(find.byKey(const Key('library-search')), 'Song b');
-    await tester.pump();
-    await tester.tap(find.text('Artists'));
-    await tester.pump();
-    await tester.tap(find.text('Shared artist'));
+    await tester.enterText(find.byKey(const Key('library-search')), 'Shared');
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(inResults(find.text('Shared artist')).last);
+    await tester.pumpAndSettle();
+    await tester.tap(inResults(find.text('Shared artist')).last);
     await tester.pumpAndSettle();
     await tester.enterText(
       find.byKey(const Key('collection-search')),
       'Song b',
     );
-    await tester.pump();
-    await tester.tap(find.byKey(const Key('song-b')));
+    await tester.pumpAndSettle();
+    await tester.tap(inResults(find.byKey(const Key('song-b'))));
     await tester.pumpAndSettle();
     expect(controller.queue.map((song) => song.id), ['a', 'b']);
   });

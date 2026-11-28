@@ -66,6 +66,77 @@ class _RecordPainter extends CustomPainter {
   bool shouldRepaint(_RecordPainter oldDelegate) => false;
 }
 
+/// The Pocket Music mark (master: docs/brand/icon.svg), drawn natively:
+/// a note tucked into a back pocket like a pen.
+class PocketMark extends StatelessWidget {
+  const PocketMark({super.key, this.size = 26, this.color = copper});
+  final double size;
+  final Color color;
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: CustomPaint(
+      size: Size.square(size),
+      painter: _PocketMarkPainter(color),
+    ),
+  );
+}
+
+class _PocketMarkPainter extends CustomPainter {
+  const _PocketMarkPainter(this.color);
+  final Color color;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final fill = Paint()..color = color;
+    canvas
+      ..scale(size.width / 256)
+      ..translate(0, 16)
+      ..save()
+      // The note stops above the pocket's top edge, leaving a gap.
+      ..clipRect(const Rect.fromLTWH(0, 0, 256, 92))
+      ..translate(148, 100)
+      ..rotate(-8 * math.pi / 180)
+      ..translate(-148, -100)
+      ..drawPath(
+        Path()
+          ..moveTo(138, 4)
+          ..lineTo(158, 4)
+          ..cubicTo(160, 28, 196, 40, 196, 76)
+          ..cubicTo(196, 84, 194, 91, 190, 96)
+          ..cubicTo(192, 70, 172, 58, 158, 48)
+          ..lineTo(158, 128)
+          ..lineTo(138, 128)
+          ..close(),
+        fill,
+      )
+      ..restore()
+      ..drawPath(
+        Path()
+          ..moveTo(58, 100)
+          ..lineTo(198, 100)
+          ..lineTo(197.1, 118)
+          ..lineTo(58.9, 118)
+          ..close(),
+        fill,
+      )
+      ..drawPath(
+        Path()
+          ..moveTo(59.35, 127)
+          ..lineTo(196.65, 127)
+          ..lineTo(194, 180)
+          ..quadraticBezierTo(193, 190, 184, 194)
+          ..lineTo(135, 216)
+          ..quadraticBezierTo(128, 219, 121, 216)
+          ..lineTo(72, 194)
+          ..quadraticBezierTo(63, 190, 62, 180)
+          ..close(),
+        fill,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_PocketMarkPainter old) => old.color != color;
+}
+
 class SongTile extends StatelessWidget {
   const SongTile({
     super.key,
@@ -241,59 +312,187 @@ class _PlaylistNameDialogState extends State<_PlaylistNameDialog> {
   );
 }
 
+/// Lets the user tick several playlists for [song]; the sheet stays open.
+/// Membership changes save once, when the sheet closes by any route.
 Future<void> choosePlaylist(
   BuildContext context,
   MusicController controller,
   Song song,
 ) async {
-  final selected = await showModalBottomSheet<String>(
+  Set<String> inPlaylists() => {
+    for (final list in controller.playlists)
+      if (list.songIds.contains(song.id)) list.id,
+  };
+  final before = inPlaylists();
+  final selected = {...before};
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  await showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
-    builder: (context) => SafeArea(
+    builder: (sheetContext) => SafeArea(
       child: ConstrainedBox(
         constraints: BoxConstraints(
-          maxHeight: MediaQuery.sizeOf(context).height * .65,
+          maxHeight: MediaQuery.sizeOf(sheetContext).height * .72,
         ),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              const Padding(
-                padding: EdgeInsets.all(20),
-                child: Text(
-                  'Add to playlist',
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700),
+        child: StatefulBuilder(
+          builder: (sheetContext, setSheetState) => ListenableBuilder(
+            listenable: controller,
+            builder: (sheetContext, _) => Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text(
+                        'Add to playlists',
+                        style: TextStyle(
+                          fontSize: 22,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        song.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: muted),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              for (final list in controller.playlists)
-                ListTile(
-                  leading: const Icon(Icons.queue_music),
-                  title: Text(list.name),
-                  subtitle: Text('${list.songIds.length} songs'),
-                  onTap: () => Navigator.pop(context, list.id),
+                Flexible(
+                  child: ListView(
+                    shrinkWrap: true,
+                    children: [
+                      for (final list in controller.playlists)
+                        _PlaylistChoice(
+                          key: Key('playlist-choice-${list.id}'),
+                          name: list.name,
+                          cover: controller
+                              .songsForPlaylist(list.id)
+                              .firstOrNull,
+                          count:
+                              list.songIds.length +
+                              (selected.contains(list.id) ? 1 : 0) -
+                              (list.songIds.contains(song.id) ? 1 : 0),
+                          selected: selected.contains(list.id),
+                          onTap: () => setSheetState(() {
+                            if (!selected.add(list.id)) {
+                              selected.remove(list.id);
+                            }
+                          }),
+                        ),
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 24,
+                        ),
+                        leading: Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: panel,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: const Icon(Icons.add_rounded, color: copper),
+                        ),
+                        title: const Text('New playlist'),
+                        onTap: () async {
+                          final name = await playlistName(sheetContext);
+                          if (name == null) return;
+                          final id = await controller.createPlaylist(name);
+                          if (id != null) setSheetState(() => selected.add(id));
+                        },
+                      ),
+                    ],
+                  ),
                 ),
-              ListTile(
-                leading: const Icon(Icons.add),
-                title: const Text('Create playlist'),
-                onTap: () => Navigator.pop(context, '__new__'),
-              ),
-            ],
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 12),
+                  child: FilledButton(
+                    key: const Key('playlist-choice-done'),
+                    onPressed: () => Navigator.pop(sheetContext),
+                    child: const Text('Done'),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
     ),
   );
-  if (selected == null || !context.mounted) return;
-  if (selected == '__new__') {
-    final name = await playlistName(context);
-    if (name == null) return;
-    await controller.createPlaylist(name);
-    final list = controller.playlists
-        .where((list) => list.name == name)
-        .lastOrNull;
-    if (list != null) await controller.addToPlaylist(list.id, song);
-  } else {
-    await controller.addToPlaylist(selected, song);
-  }
+  // Playlists deleted while the sheet was open drop out here.
+  selected.retainWhere((id) => controller.playlists.any((p) => p.id == id));
+  final added = selected.difference(before).length;
+  final removed = before.difference(selected).length;
+  if (added == 0 && removed == 0) return;
+  await controller.setSongPlaylists(song, selected);
+  if (controller.error != null) return;
+  String plural(int n) => n == 1 ? '1 playlist' : '$n playlists';
+  messenger?.showSnackBar(
+    SnackBar(
+      duration: const Duration(seconds: 2),
+      content: Text(
+        removed == 0
+            ? 'Added to ${plural(added)}'
+            : added == 0
+            ? 'Removed from ${plural(removed)}'
+            : 'Playlists updated',
+      ),
+    ),
+  );
+}
+
+class _PlaylistChoice extends StatelessWidget {
+  const _PlaylistChoice({
+    super.key,
+    required this.name,
+    required this.cover,
+    required this.count,
+    required this.selected,
+    required this.onTap,
+  });
+  final String name;
+  final Song? cover;
+  final int count;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => MergeSemantics(
+    child: Semantics(
+      checked: selected,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+        leading: CoverArt(song: cover, size: 48),
+        title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),
+        subtitle: Text(
+          count == 1 ? '1 song' : '$count songs',
+          style: const TextStyle(color: muted),
+        ),
+        trailing: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 140),
+          transitionBuilder: (child, animation) => FadeTransition(
+            opacity: animation,
+            child: ScaleTransition(
+              scale: Tween(begin: .8, end: 1.0).animate(animation),
+              child: child,
+            ),
+          ),
+          child: Icon(
+            selected
+                ? Icons.check_circle_rounded
+                : Icons.radio_button_unchecked_rounded,
+            key: ValueKey(selected),
+            color: selected ? copper : muted,
+            size: 26,
+          ),
+        ),
+        onTap: onTap,
+      ),
+    ),
+  );
 }

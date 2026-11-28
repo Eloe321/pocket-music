@@ -11,13 +11,15 @@ Private, offline MP3 player for Android and iPhone, built with Flutter. No netwo
 | `app/lib/core/assets_playback.dart`, `ports.dart` | Adapter from the controller to the native player (`PlaybackPort`), plus remote/media-button bindings. |
 | `app/lib/core/platform_library.dart` | Method channel `pocket_music/library` (scan, import, settings). |
 | `app/lib/ui/library_screen.dart` | Home (Library / Favorites / Playlists tabs) and `CollectionPage` (album, artist, playlist). |
-| `app/lib/ui/now_playing.dart` | `MiniPlayer`, full `NowPlaying` screen, queue sheet. |
+| `app/lib/ui/song_search.dart` | `SearchArea`: every search bar. Results float over the page (blurred panel) instead of filtering it; ranking in `searchSongs`. |
+| `app/lib/ui/now_playing.dart` | `MiniPlayer` (swipe left/right = next/previous), full `NowPlaying` screen, queue sheet (optimistic reorder). |
 | `app/lib/ui/song_widgets.dart` | `SongTile` (swipe = Play next), `SongMenu`, cover art, multi-playlist picker sheet. |
 | `app/lib/ui/indexed_song_list.dart` | Fixed-extent song list with `#`/A–Z rail. |
 | `app/android/app/src/main/kotlin/local/eloe/pocket_music/` | `MainActivity` (library channel), `MusicLibrary` (MediaStore scan/import), `PocketMusicApplication` (engine kept alive for background playback). |
 | `lib/`, `android/`, `ios/`, `macos/`, `darwin/` | Local fork of the `assets_audio_player` plugin: native playback, foreground service, notification, lock screen. Notification code lives in `android/src/main/kotlin/.../notification/`. |
 | `example/` | Upstream plugin demos. **Not** part of the app; ignore unless working on the plugin. |
 | `docs/qa/` | Device QA write-ups with root causes and fixes. |
+| `docs/brand/` | App icon master (`icon.svg`) and concepts. Android vectors and iOS PNGs are generated from it. |
 
 ## Build, test, install
 

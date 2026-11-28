@@ -1,5 +1,9 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart' hide RepeatMode;
+import 'package:flutter/physics.dart';
+import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
 import '../core/music_controller.dart';
 import 'music_theme.dart';
 import 'song_widgets.dart';
@@ -10,119 +14,239 @@ void showPlayer(BuildContext context, MusicController controller) {
   );
 }
 
-class MiniPlayer extends StatelessWidget {
+/// Compact player. Swipe the track left for the next song, right for the
+/// previous one; the buttons and tap-to-open keep working.
+class MiniPlayer extends StatefulWidget {
   const MiniPlayer({super.key, required this.controller});
   final MusicController controller;
+  @override
+  State<MiniPlayer> createState() => _MiniPlayerState();
+}
+
+class _MiniPlayerState extends State<MiniPlayer>
+    with SingleTickerProviderStateMixin {
+  // Horizontal offset of the track info, in logical pixels.
+  late final _slide = AnimationController.unbounded(vsync: this);
+  double _width = 1;
+  bool _changing = false;
+  MusicController get controller => widget.controller;
+
+  @override
+  void dispose() {
+    _slide.dispose();
+    super.dispose();
+  }
+
+  void _onDragUpdate(DragUpdateDetails details) {
+    if (!_changing) _slide.value += details.delta.dx;
+  }
+
+  void _springBack([double velocity = 0]) => _slide.animateWith(
+    SpringSimulation(
+      const SpringDescription(mass: 1, stiffness: 520, damping: 34),
+      _slide.value,
+      0,
+      velocity,
+    ),
+  );
+
+  Future<void> _onDragEnd(DragEndDetails details) async {
+    if (_changing) return;
+    final offset = _slide.value;
+    final velocity = details.primaryVelocity ?? 0;
+    final flung = velocity.abs() > 650 && velocity.sign == offset.sign;
+    if (offset == 0 || !(offset.abs() > _width * .28 || flung)) {
+      _springBack(velocity);
+      return;
+    }
+    await _changeTrack(next: offset < 0);
+  }
+
+  Future<void> _changeTrack({required bool next}) async {
+    _changing = true;
+    unawaited(HapticFeedback.selectionClick());
+    final still = MediaQuery.disableAnimationsOf(context);
+    final direction = next ? -1.0 : 1.0;
+    final change = next
+        ? controller.next()
+        : controller.previous(restart: false);
+    if (!still) {
+      await _slide.animateTo(
+        direction * _width,
+        duration: const Duration(milliseconds: 160),
+        curve: Curves.easeOutCubic,
+      );
+    }
+    await change;
+    if (!mounted) return;
+    // The new track enters from the side the old one left.
+    _slide.value = still ? 0 : -direction * _width * .35;
+    await _slide.animateTo(
+      0,
+      duration: const Duration(milliseconds: 240),
+      curve: Curves.easeOutCubic,
+    );
+    _changing = false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final song = controller.currentSong;
     if (song == null) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
-      child: Material(
-        color: panel,
-        borderRadius: BorderRadius.circular(18),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          key: const Key('mini-player'),
-          onTap: () => showPlayer(context, controller),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
-                child: Row(
-                  children: [
-                    CoverArt(song: song, size: 40),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            song.title,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+      child: Semantics(
+        customSemanticsActions: {
+          const CustomSemanticsAction(label: 'Next track'): () =>
+              _changeTrack(next: true),
+          const CustomSemanticsAction(label: 'Previous track'): () =>
+              _changeTrack(next: false),
+        },
+        child: GestureDetector(
+          onHorizontalDragUpdate: _onDragUpdate,
+          onHorizontalDragEnd: _onDragEnd,
+          onHorizontalDragCancel: _springBack,
+          child: Material(
+            color: panel,
+            borderRadius: BorderRadius.circular(18),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              key: const Key('mini-player'),
+              onTap: () => showPlayer(context, controller),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(10, 8, 4, 8),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: LayoutBuilder(
+                            builder: (context, box) {
+                              _width = math.max(1, box.maxWidth);
+                              return ClipRect(
+                                child: AnimatedBuilder(
+                                  animation: _slide,
+                                  builder: (context, child) =>
+                                      Transform.translate(
+                                        offset: Offset(_slide.value, 0),
+                                        child: Opacity(
+                                          opacity:
+                                              1 -
+                                              (_slide.value.abs() /
+                                                      (_width * .5))
+                                                  .clamp(0.0, 1.0),
+                                          child: child,
+                                        ),
+                                      ),
+                                  child: Row(
+                                    key: const Key('mini-player-track'),
+                                    children: [
+                                      CoverArt(song: song, size: 40),
+                                      const SizedBox(width: 8),
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              song.title,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            Text(
+                                              song.artist,
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: const TextStyle(
+                                                color: muted,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
                           ),
-                          Text(
-                            song.artist,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: muted, fontSize: 12),
+                        ),
+                        IconButton(
+                          tooltip: controller.shuffleEnabled
+                              ? 'Shuffle on'
+                              : 'Ordered playback',
+                          onPressed: controller.toggleShuffle,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 36,
+                            height: 44,
                           ),
-                        ],
-                      ),
+                          padding: EdgeInsets.zero,
+                          iconSize: 22,
+                          icon: Icon(
+                            controller.shuffleEnabled
+                                ? Icons.shuffle_rounded
+                                : Icons.format_list_numbered_rounded,
+                            color: controller.shuffleEnabled ? copper : muted,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: controller.isPlaying ? 'Pause' : 'Play',
+                          onPressed: controller.togglePlayPause,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 36,
+                            height: 44,
+                          ),
+                          padding: EdgeInsets.zero,
+                          iconSize: 25,
+                          icon: Icon(
+                            controller.isPlaying
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
+                            color: copper,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: 'Next track',
+                          onPressed: controller.next,
+                          constraints: const BoxConstraints.tightFor(
+                            width: 36,
+                            height: 44,
+                          ),
+                          padding: EdgeInsets.zero,
+                          iconSize: 24,
+                          icon: const Icon(Icons.skip_next_rounded),
+                        ),
+                        IconButton(
+                          tooltip: 'Show queue',
+                          onPressed: () => showQueue(context, controller),
+                          constraints: const BoxConstraints.tightFor(
+                            width: 36,
+                            height: 44,
+                          ),
+                          padding: EdgeInsets.zero,
+                          iconSize: 22,
+                          icon: const Icon(Icons.queue_music_rounded),
+                        ),
+                      ],
                     ),
-                    IconButton(
-                      tooltip: controller.shuffleEnabled
-                          ? 'Shuffle on'
-                          : 'Ordered playback',
-                      onPressed: controller.toggleShuffle,
-                      constraints: const BoxConstraints.tightFor(
-                        width: 36,
-                        height: 44,
-                      ),
-                      padding: EdgeInsets.zero,
-                      iconSize: 22,
-                      icon: Icon(
-                        controller.shuffleEnabled
-                            ? Icons.shuffle_rounded
-                            : Icons.format_list_numbered_rounded,
-                        color: controller.shuffleEnabled ? copper : muted,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: controller.isPlaying ? 'Pause' : 'Play',
-                      onPressed: controller.togglePlayPause,
-                      constraints: const BoxConstraints.tightFor(
-                        width: 36,
-                        height: 44,
-                      ),
-                      padding: EdgeInsets.zero,
-                      iconSize: 25,
-                      icon: Icon(
-                        controller.isPlaying
-                            ? Icons.pause_rounded
-                            : Icons.play_arrow_rounded,
-                        color: copper,
-                      ),
-                    ),
-                    IconButton(
-                      tooltip: 'Next track',
-                      onPressed: controller.next,
-                      constraints: const BoxConstraints.tightFor(
-                        width: 36,
-                        height: 44,
-                      ),
-                      padding: EdgeInsets.zero,
-                      iconSize: 24,
-                      icon: const Icon(Icons.skip_next_rounded),
-                    ),
-                    IconButton(
-                      tooltip: 'Show queue',
-                      onPressed: () => showQueue(context, controller),
-                      constraints: const BoxConstraints.tightFor(
-                        width: 36,
-                        height: 44,
-                      ),
-                      padding: EdgeInsets.zero,
-                      iconSize: 22,
-                      icon: const Icon(Icons.queue_music_rounded),
-                    ),
-                  ],
-                ),
+                  ),
+                  LinearProgressIndicator(
+                    minHeight: 2,
+                    backgroundColor: Colors.transparent,
+                    value: controller.duration.inMilliseconds <= 0
+                        ? 0
+                        : (controller.position.inMilliseconds /
+                                  controller.duration.inMilliseconds)
+                              .clamp(0, 1),
+                  ),
+                ],
               ),
-              LinearProgressIndicator(
-                minHeight: 2,
-                backgroundColor: Colors.transparent,
-                value: controller.duration.inMilliseconds <= 0
-                    ? 0
-                    : (controller.position.inMilliseconds /
-                              controller.duration.inMilliseconds)
-                          .clamp(0, 1),
-              ),
-            ],
+            ),
           ),
         ),
       ),
@@ -370,13 +494,106 @@ class _NowPlayingState extends State<NowPlaying> {
   );
 }
 
-Future<void> showQueue(
-  BuildContext context,
-  MusicController c,
-) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  builder: (context) => SafeArea(
+Future<void> showQueue(BuildContext context, MusicController c) =>
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (context) => _QueueSheet(controller: c),
+    );
+
+/// Keys that survive a reorder: a song id plus which repeat of it this is.
+List<Key> _stableKeys(String prefix, Iterable<Song> songs) {
+  final seen = <String, int>{};
+  return [
+    for (final song in songs)
+      ValueKey(
+        '$prefix-${song.id}-${seen.update(song.id, (n) => n + 1, ifAbsent: () => 0)}',
+      ),
+  ];
+}
+
+Widget _liftWhileDragging(Widget child, int index, Animation<double> lift) =>
+    AnimatedBuilder(
+      animation: lift,
+      builder: (context, child) {
+        final t = Curves.easeOutCubic.transform(lift.value);
+        return Transform.scale(
+          scale: 1 + .02 * t,
+          child: Material(
+            color: Color.lerp(ink, panel, t),
+            elevation: 10 * t,
+            shadowColor: Colors.black,
+            borderRadius: BorderRadius.circular(14),
+            child: child,
+          ),
+        );
+      },
+      child: child,
+    );
+
+class _QueueSheet extends StatefulWidget {
+  const _QueueSheet({required this.controller});
+  final MusicController controller;
+  @override
+  State<_QueueSheet> createState() => _QueueSheetState();
+}
+
+class _QueueSheetState extends State<_QueueSheet> {
+  // A dropped row must land in its new place on the very next frame. The
+  // controller only notifies after saving to disk, so the sheet shows the
+  // new order itself until that reorder command has finished.
+  List<Song>? _upNextOrder;
+  List<QueueEntry>? _normalOrder;
+  int _pending = 0;
+  MusicController get c => widget.controller;
+
+  void _settle(Future<void> reorder) {
+    final generation = ++_pending;
+    reorder.whenComplete(() {
+      if (mounted && generation == _pending) {
+        setState(() {
+          _upNextOrder = null;
+          _normalOrder = null;
+        });
+      }
+    });
+  }
+
+  void _reorderUpNext(List<Song> upNext, int oldIndex, int newIndex) {
+    setState(() {
+      // onReorderItem reports the final index, after removal.
+      final order = List.of(upNext);
+      _upNextOrder = order..insert(newIndex, order.removeAt(oldIndex));
+    });
+    _settle(
+      c.reorderUpNext(oldIndex, newIndex > oldIndex ? newIndex + 1 : newIndex),
+    );
+  }
+
+  void _reorderNormal(
+    List<QueueEntry> entries,
+    int normalOffset,
+    int oldIndex,
+    int newIndex,
+  ) {
+    // Only upcoming songs move: never above the paused current song, never
+    // into the already played tail.
+    final first = entries.isNotEmpty && entries.first.isCurrent ? 1 : 0;
+    final upcoming = entries.where((e) => !e.isCurrent && !e.isPlayed).length;
+    if (oldIndex < first || oldIndex >= first + upcoming) return;
+    final target = newIndex.clamp(first, first + upcoming - 1);
+    if (target == oldIndex) return;
+    setState(() {
+      final order = List.of(entries);
+      _normalOrder = order..insert(target, order.removeAt(oldIndex));
+    });
+    _settle(
+      c.reorderDisplayedQueue(oldIndex + normalOffset, target + normalOffset),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => SafeArea(
     child: SizedBox(
       height: MediaQuery.sizeOf(context).height * .78,
       child: ListenableBuilder(
@@ -390,7 +607,14 @@ Future<void> showQueue(
                   displayedQueue.first.isCurrent
               ? 1
               : 0;
-          final normalEntries = displayedQueue.skip(normalOffset).toList();
+          final normalEntries =
+              _normalOrder ?? displayedQueue.skip(normalOffset).toList();
+          final upNext = _upNextOrder ?? c.upNext;
+          final upNextKeys = _stableKeys('up-next', upNext);
+          final normalKeys = _stableKeys(
+            'queue',
+            normalEntries.map((e) => e.song),
+          );
           return Column(
             children: [
               Padding(
@@ -405,7 +629,7 @@ Future<void> showQueue(
                             'Play queue',
                             style: Theme.of(context).textTheme.titleLarge,
                           ),
-                          if (c.upNext.isNotEmpty)
+                          if (upNext.isNotEmpty)
                             const Text(
                               'Up next plays before the normal queue',
                               style: TextStyle(color: muted),
@@ -446,30 +670,30 @@ Future<void> showQueue(
                           icon: const Icon(Icons.close_rounded, size: 20),
                         ),
                 ),
-              if (c.upNext.isNotEmpty) ...[
+              if (upNext.isNotEmpty) ...[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      'Up next · ${c.upNext.length} waiting',
+                      'Up next · ${upNext.length} waiting',
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
                   ),
                 ),
                 SizedBox(
-                  height: math.min(220.0, c.upNext.length * 72.0),
+                  height: math.min(220.0, upNext.length * 72.0),
                   child: ReorderableListView.builder(
-                    itemCount: c.upNext.length,
+                    itemCount: upNext.length,
                     buildDefaultDragHandles: false,
-                    onReorderItem: (oldIndex, newIndex) => c.reorderUpNext(
-                      oldIndex,
-                      newIndex > oldIndex ? newIndex + 1 : newIndex,
-                    ),
+                    proxyDecorator: _liftWhileDragging,
+                    onReorderStart: (_) => HapticFeedback.selectionClick(),
+                    onReorderItem: (oldIndex, newIndex) =>
+                        _reorderUpNext(upNext, oldIndex, newIndex),
                     itemBuilder: (context, index) {
-                      final song = c.upNext[index];
+                      final song = upNext[index];
                       return ListTile(
-                        key: ValueKey('up-next-${song.id}-$index'),
+                        key: upNextKeys[index],
                         leading: CoverArt(song: song, size: 44),
                         title: Text(
                           song.title,
@@ -523,17 +747,20 @@ Future<void> showQueue(
                 Expanded(
                   child: ReorderableListView.builder(
                     itemCount: normalEntries.length,
-                    onReorderItem: (oldIndex, newIndex) =>
-                        c.reorderDisplayedQueue(
-                          oldIndex + normalOffset,
-                          newIndex + normalOffset,
-                        ),
                     buildDefaultDragHandles: false,
+                    proxyDecorator: _liftWhileDragging,
+                    onReorderStart: (_) => HapticFeedback.selectionClick(),
+                    onReorderItem: (oldIndex, newIndex) => _reorderNormal(
+                      normalEntries,
+                      normalOffset,
+                      oldIndex,
+                      newIndex,
+                    ),
                     itemBuilder: (context, index) {
                       final entry = normalEntries[index];
                       final song = entry.song;
                       return ListTile(
-                        key: ValueKey('queue-${song.id}-${entry.sourceIndex}'),
+                        key: normalKeys[index],
                         selected: false,
                         leading: CoverArt(song: song, size: 44),
                         title: Text(
@@ -583,5 +810,5 @@ Future<void> showQueue(
         },
       ),
     ),
-  ),
-);
+  );
+}

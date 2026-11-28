@@ -359,16 +359,26 @@ void main() {
       expect(controller.isBusy, isFalse);
     },
   );
-  test(
-    'search matches title artist and album without case sensitivity',
-    () async {
-      await controller.initialize();
-      controller.setSearchQuery('ARTIST b');
-      expect(controller.filteredSongs.map((s) => s.id), ['b']);
-      controller.setSearchQuery('album');
-      expect(controller.filteredSongs.length, 3);
-    },
-  );
+  test('a song can join and leave several playlists in one save', () async {
+    await controller.initialize();
+    final night = (await controller.createPlaylist('Night'))!;
+    final gym = (await controller.createPlaylist('Gym'))!;
+    final road = (await controller.createPlaylist('Road'))!;
+    await controller.addToPlaylist(road, song('a'));
+    await controller.addToPlaylist(road, song('b'));
+    await controller.setSongPlaylists(song('a'), {night, gym});
+    expect(controller.songsForPlaylist(night).map((s) => s.id), ['a']);
+    expect(controller.songsForPlaylist(gym).map((s) => s.id), ['a']);
+    expect(controller.songsForPlaylist(road).map((s) => s.id), ['b']);
+    expect(await controller.createPlaylist('   '), isNull);
+  });
+  test('previous without restart goes back even late in a song', () async {
+    await controller.initialize();
+    await controller.playQueue(library.songs, startIndex: 1);
+    await controller.seek(const Duration(minutes: 1));
+    await controller.previous(restart: false);
+    expect(controller.currentSong?.id, 'a');
+  });
   test('favorites and playlist edits persist through initialization', () async {
     await controller.initialize();
     await controller.toggleFavorite(song('a'));

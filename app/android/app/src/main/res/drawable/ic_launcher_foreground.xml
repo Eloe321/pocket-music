@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pocket Music mark, master: docs/brand/icon.svg. Scaled into the 66dp adaptive safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="256" android:viewportHeight="256">
+    <group android:pivotX="128" android:pivotY="128" android:scaleX="0.72" android:scaleY="0.72">
+        <group android:translateY="16">
+            <!-- The note stops above the pocket's top edge, leaving a gap. -->
+            <clip-path android:pathData="M0,0H256V92H0Z" />
+            <group android:pivotX="148" android:pivotY="100" android:rotation="-8">
+                <path android:fillColor="#EDAA7D" android:pathData="M138 4H158C160 28 196 40 196 76C196 84 194 91 190 96C192 70 172 58 158 48V128H138Z" />
+            </group>
+        </group>
+        <group android:translateY="16">
+            <path android:fillColor="#EDAA7D" android:pathData="M58 100H198L197.1 118H58.9Z" />
+            <path android:fillColor="#EDAA7D" android:pathData="M59.35 127H196.65L194 180Q193 190 184 194L135 216Q128 219 121 216L72 194Q63 190 62 180Z" />
+        </group>
+    </group>
+</vector>

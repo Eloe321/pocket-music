@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Pocket Music mark: a note tucked into a back pocket like a pen.
+       Construction (256 grid): note = one path, stem 20 wide + flag, leaning
+       -8deg about the pocket opening (148,100) and clipped at y=92 so a gap
+       shows the pocket's top edge. Pocket = pentagon tapering 4 units over
+       80, split by a 9-unit hem at y=118. -->
+  <defs>
+    <clipPath id="above-pocket"><rect width="256" height="92"/></clipPath>
+  </defs>
+  <g fill="#EDAA7D" transform="translate(0 16)">
+    <g clip-path="url(#above-pocket)">
+      <path transform="rotate(-8 148 100)" d="M138 4H158C160 28 196 40 196 76C196 84 194 91 190 96C192 70 172 58 158 48V128H138Z"/>
+    </g>
+    <path d="M58 100H198L197.1 118H58.9Z"/>
+    <path d="M59.35 127H196.65L194 180Q193 190 184 194L135 216Q128 219 121 216L72 194Q63 190 62 180Z"/>
+  </g>
+</svg>

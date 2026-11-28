@@ -71,21 +71,9 @@ class MusicController extends ChangeNotifier {
       _disposed = false,
       _initialized = false;
   RepeatMode _repeatMode = RepeatMode.off;
-  String _searchQuery = '';
   String? _error;
 
   List<Song> get songs => List.unmodifiable(_songs);
-  List<Song> get filteredSongs {
-    final query = _searchQuery.trim().toLowerCase();
-    if (query.isEmpty) return songs;
-    return List.unmodifiable(
-      _songs.where(
-        (song) => '${song.title} ${song.artist} ${song.album}'
-            .toLowerCase()
-            .contains(query),
-      ),
-    );
-  }
 
   List<LocalPlaylist> get playlists => List.unmodifiable(_playlists);
   Set<String> get favorites => Set.unmodifiable(_favorites);
@@ -144,7 +132,6 @@ class MusicController extends ChangeNotifier {
   String? get error => _error;
   bool get shuffleEnabled => _shuffleEnabled;
   RepeatMode get repeatMode => _repeatMode;
-  String get searchQuery => _searchQuery;
   Map<String, List<Song>> get albums => _groupBy((song) => song.album);
   Map<String, List<Song>> get artists => _groupBy((song) => song.artist);
   Map<String, List<Song>> _groupBy(String Function(Song) key) {
@@ -577,9 +564,11 @@ class MusicController extends ChangeNotifier {
     await _openCurrent(autoStart: true);
   }
 
-  Future<void> previous() => _run(() async {
+  /// [restart] keeps the media-button behavior: a song past 3 s restarts
+  /// first. Gestures that mean "the previous track" pass `false`.
+  Future<void> previous({bool restart = true}) => _run(() async {
     if (currentSong == null) return;
-    if (_position > const Duration(seconds: 3)) {
+    if (restart && _position > const Duration(seconds: 3)) {
       await _seek(Duration.zero);
       await _persist();
       return;
@@ -767,14 +756,20 @@ class MusicController extends ChangeNotifier {
     if (!_favorites.remove(song.id)) _favorites.add(song.id);
     await _persist();
   });
-  Future<void> createPlaylist(String name) => _run(() async {
+
+  /// Returns the new playlist's id, or null for a blank name.
+  Future<String?> createPlaylist(String name) async {
     final cleaned = name.trim();
-    if (cleaned.isEmpty) return;
+    if (cleaned.isEmpty) return null;
     final id =
         '${DateTime.now().microsecondsSinceEpoch}-${_playlistSequence++}';
-    _playlists.add(LocalPlaylist(id: id, name: cleaned));
-    await _persist();
-  });
+    await _run(() async {
+      _playlists.add(LocalPlaylist(id: id, name: cleaned));
+      await _persist();
+    });
+    return _playlists.any((p) => p.id == id) ? id : null;
+  }
+
   Future<void> _editPlaylist(
     String id,
     LocalPlaylist Function(LocalPlaylist) edit,
@@ -814,6 +809,23 @@ class MusicController extends ChangeNotifier {
     );
   }
 
+  /// Makes [song] a member of exactly [playlistIds]: adds it where missing,
+  /// removes it from every other playlist, and saves once.
+  Future<void> setSongPlaylists(Song song, Set<String> playlistIds) =>
+      _run(() async {
+        _playlists = [
+          for (final p in _playlists)
+            playlistIds.contains(p.id) == p.songIds.contains(song.id)
+                ? p
+                : p.copyWith(
+                    songIds: playlistIds.contains(p.id)
+                        ? [...p.songIds, song.id]
+                        : p.songIds.where((id) => id != song.id).toList(),
+                  ),
+        ];
+        await _persist();
+      }, failure: 'Playlists could not be updated. Please try again.');
+
   Future<void> removeFromPlaylist(String id, String songId) => _run(
     () => _editPlaylist(
       id,
@@ -821,11 +833,6 @@ class MusicController extends ChangeNotifier {
           p.copyWith(songIds: p.songIds.where((id) => id != songId).toList()),
     ),
   );
-  void setSearchQuery(String query) {
-    _searchQuery = query;
-    _notify();
-  }
-
   void clearError() {
     _error = null;
     _notify();

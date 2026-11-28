@@ -80,6 +80,9 @@ String _initial(String normalizedTitle) {
 
 String songInitial(String title) => _initial(_titleKey(title));
 
+/// Upper-cased, accent-free text for search matching (É and e both match E).
+String searchKey(String text) => _titleKey(text);
+
 List<Song> alphabetizeSongs(List<Song> songs) {
   final keyed = [
     for (final song in songs) (song: song, title: _titleKey(song.title)),
