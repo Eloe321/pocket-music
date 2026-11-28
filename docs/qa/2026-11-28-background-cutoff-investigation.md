@@ -1,0 +1,11 @@
+# Background cut-off investigation (2026-11-28)
+- exit-info: 14x reason=USER_REQUESTED/FORCE_STOP "from pid 9465" = com.oplus.battery (ColorOS battery mgr). importance=400 (cached), J:900/400 (oom adj) at kill -> app NOT in FGS at kill time.
+- 1x OTHER_KILLS_BY_SYSTEM 6010 (OEM athena, memory) 22:13.
+- No crashes recorded.
+- Open: does battery mgr stop playback first (demote FGS) or only clean after? check appops, deviceidle whitelist, standby bucket, wakelock while playing, events log.
+- App-side suspects: every 5s persist of full library JSON (989 songs) + notify; no wake lock? (grep setWakeMode).
+- offload (ExoPlayer 2.18 setEnableAudioOffload+offload scheduling) tried: CPU 20%->18.7%, MediaCodec still active => offload not engaged on RMX3363; reverted.
+- All force-stops importance=400 => music already stopped before kill. Queue seen: 37 upcoming + current (playlist 'Chill af' 38 songs) ~2.5h. Hypothesis: queue end (repeat off) stops playback; ColorOS then force-stops idle app.
+- Repeat = all, shuffle on => queue-end hypothesis falsified.
+- App never requests audio focus (README: plays alongside others). Possible factor for OEM "is it playing" heuristics.
+- 2026-11-28 22:50: started on-device logger: logcat main,system,events,crash -> /data/local/tmp/pm.log (8x8MB ring). Pull: adb pull /data/local/tmp/ ; stop: adb shell pkill -f 'logcat -v threadtime'.
