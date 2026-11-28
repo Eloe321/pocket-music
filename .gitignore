@@ -127,3 +127,8 @@ app.*.symbols
 !/packages/flutter_tools/test/data/dart_dependencies_test/**/.packages
 !/dev/ci/**/Gemfile.lock
 !/app/ios/Podfile.lock
+
+# graphify: commit the graph, not machine-local state
+graphify-out/.graphify_python
+graphify-out/.graphify_root
+graphify-out/cache/
