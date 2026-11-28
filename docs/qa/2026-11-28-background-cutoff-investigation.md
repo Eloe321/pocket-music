@@ -8,4 +8,4 @@
 - All force-stops importance=400 => music already stopped before kill. Queue seen: 37 upcoming + current (playlist 'Chill af' 38 songs) ~2.5h. Hypothesis: queue end (repeat off) stops playback; ColorOS then force-stops idle app.
 - Repeat = all, shuffle on => queue-end hypothesis falsified.
 - App never requests audio focus (README: plays alongside others). Possible factor for OEM "is it playing" heuristics.
-- 2026-11-28 22:50: started on-device logger: logcat main,system,events,crash -> /data/local/tmp/pm.log (8x8MB ring). Pull: adb pull /data/local/tmp/ ; stop: adb shell pkill -f 'logcat -v threadtime'.
+- 2026-11-28 22:50: started on-device logger: logcat main,system,events,crash -> /data/local/tmp/pm.log (8x8MB ring). Pull: adb pull /data/local/tmp/ ; stop: adb shell "pkill -f 'logcat -v threadtime'" (quotes must reach the phone).
